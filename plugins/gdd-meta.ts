@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import GithubSlugger from 'github-slugger'
 import type { Plugin } from 'vite'
+import { glossaryMarkdown, isGlossary } from './glossary'
 
 /**
  * Exposes `virtual:gdd-meta`: per content file, its last-changed date
@@ -52,6 +53,23 @@ function plain(md: string): string {
     .trim()
 }
 
+/**
+ * A page can render the glossary by importing GLOSSARY.md. Put its text where
+ * the component is used, so search sees what the reader sees.
+ */
+function expand(file: string): { source: string; files: string[] } {
+  let source = readFileSync(file, 'utf8')
+  const files = [file]
+  for (const [, name, path] of source.matchAll(/^import\s+(\w+)\s+from\s+['"](.+\.md)['"]/gm)) {
+    const target = resolve(dirname(file), path)
+    if (!isGlossary(target)) continue
+    files.push(target)
+    const body = glossaryMarkdown(readFileSync(target, 'utf8'))
+    source = source.replace(new RegExp(`<${name}\\s*/>`), () => body)
+  }
+  return { source, files }
+}
+
 function index(source: string): Section[] {
   const body = source
     .replace(/^---[\s\S]*?\n---\s*\n/, '')
@@ -88,9 +106,11 @@ export function gddMeta(contentDir = 'content'): Plugin {
       const dir = resolve(root, contentDir)
       const meta: Record<string, { updated: string; sections: Section[] }> = {}
       for (const file of walk(dir)) {
-        this.addWatchFile(file)
+        const { source, files } = expand(file)
+        files.forEach((f) => this.addWatchFile(f))
         const key = '/' + relative(root, file).split('\\').join('/')
-        meta[key] = { updated: lastChanged(file), sections: index(readFileSync(file, 'utf8')) }
+        const updated = files.map(lastChanged).sort((a, b) => Date.parse(b) - Date.parse(a))[0]
+        meta[key] = { updated, sections: index(source) }
       }
       return `export default ${JSON.stringify(meta)}`
     },

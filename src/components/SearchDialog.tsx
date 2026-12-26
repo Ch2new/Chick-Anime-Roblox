@@ -1,49 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react'
-import { pages } from '../content'
-
-interface Entry {
-  key: string
-  path: string
-  pageTitle: string
-  heading: string
-  text: string
-  group?: string
-}
-
-const entries: Entry[] = pages.flatMap((p) => {
-  const base: Entry = {
-    key: p.path,
-    path: p.path,
-    pageTitle: p.path === '/' ? 'Home' : p.title,
-    heading: '',
-    text: [p.description, p.sections.find((s) => !s.heading)?.text].filter(Boolean).join(' '),
-    group: p.group,
-  }
-  const subs = p.sections
-    .filter((s) => s.heading)
-    .map((s) => ({ ...base, key: `${p.path}#${s.slug}`, path: `${p.path}#${s.slug}`, heading: s.heading, text: s.text }))
-  return [base, ...subs]
-})
-
-function score(e: Entry, terms: string[]): number {
-  const title = e.pageTitle.toLowerCase()
-  const heading = e.heading.toLowerCase()
-  const text = e.text.toLowerCase()
-  let total = 0
-  for (const t of terms) {
-    let s = 0
-    if (heading.startsWith(t) || (!e.heading && title.startsWith(t))) s = 12
-    else if (heading.includes(t)) s = 8
-    else if (!e.heading && title.includes(t)) s = 8
-    else if (title.includes(t)) s = 3
-    else if (text.includes(t)) s = 1
-    if (!s) return 0
-    total += s
-  }
-  return total
-}
+import { queryTerms, search, type Entry } from '../search'
 
 function snippet(text: string, terms: string[]): string {
   if (!text) return ''
@@ -83,16 +41,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     if (!open && d.open) d.close()
   }, [open])
 
-  const terms = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query])
-  const results = useMemo(() => {
-    if (!terms.length) return entries.filter((e) => !e.heading).slice(0, 8)
-    return entries
-      .map((e) => ({ e, s: score(e, terms) }))
-      .filter((r) => r.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 12)
-      .map((r) => r.e)
-  }, [terms])
+  const terms = useMemo(() => queryTerms(query), [query])
+  const results = useMemo(() => search(query), [query])
 
   useEffect(() => setSelected(0), [query])
   useEffect(() => {

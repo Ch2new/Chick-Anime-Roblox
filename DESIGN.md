@@ -24,45 +24,45 @@ colors:
   warning-tint: "oklch(0.97 0.02 25)"
 typography:
   display:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "2rem"
     fontWeight: 650
-    lineHeight: 1.2
+    lineHeight: 1.35
     letterSpacing: "-0.028em"
   headline:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 620
-    lineHeight: 1.3
+    lineHeight: 1.45
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.5
     letterSpacing: "-0.01em"
   lede:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.7
   body:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.72
+    lineHeight: 1.85
   ui:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist Variable, Noto Sans Thai Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12.5px"
     fontWeight: 600
     lineHeight: 1.4
   mono:
-    fontFamily: "Geist Mono Variable, ui-monospace, Cascadia Code, Consolas, monospace"
+    fontFamily: "Geist Mono Variable, Noto Sans Thai Variable, ui-monospace, Cascadia Code, Consolas, monospace"
     fontSize: "13.5px"
     fontWeight: 400
     lineHeight: 1.65
@@ -176,7 +176,7 @@ It refuses the novelty game-themed wiki skin and the dense fan-wiki infobox layo
 - One accent, hue-parameterised, used for links, current location and focus.
 - Design status (Locked, Draft, Idea) is the only semantic colour in navigation and page meta.
 - Hairline borders and tonal steps carry all structure; flat surfaces at rest.
-- One family (Geist) for UI and reading; Geist Mono only for code and values.
+- One family (Geist, with Noto Sans Thai for Thai script) for UI and reading; Geist Mono only for code and values.
 - Built for the half-screen split: drawer under 900px, inline contents under 1200px.
 
 ## Colors
@@ -215,19 +215,22 @@ A restrained, slightly cool neutral system with one parameterised accent and a s
 
 **Display Font:** Geist Variable (with ui-sans-serif, system-ui, Segoe UI)
 **Body Font:** Geist Variable
+**Thai Font:** Noto Sans Thai Variable (self-hosted, after Geist in both stacks, so Latin stays Geist)
 **Label/Mono Font:** Geist Mono Variable (with ui-monospace, Cascadia Code, Consolas)
 
 **Character:** A single neutral grotesk does every job; hierarchy comes from size, weight and tight negative tracking on headings, not from a second display face. Mono is reserved for code and literal values.
 
 ### Hierarchy
-- **Display** (650, 2rem, 1.2, -0.028em; 1.75rem under 560px): page title only, balanced wrapping.
-- **Headline** (620, 1.375rem, 1.3, -0.02em): section headings (h2), 48px above, with a hover-revealed link anchor.
-- **Title** (600, 1.125rem, 1.4, -0.01em): sub-sections (h3); h4 is 600 at 1rem.
-- **Lede** (400, 1.125rem, 1.55, Graphite): the one-line page description under the title.
-- **Body** (400, 16px, 1.72): article prose within a 70ch measure, pretty wrapping. Tables use 14.5px with tabular numerals; callouts 15px.
+- **Display** (650, 2rem, 1.35, -0.028em; 1.75rem under 560px): page title only, balanced wrapping.
+- **Headline** (620, 1.375rem, 1.45, -0.02em): section headings (h2), 48px above, with a hover-revealed link anchor.
+- **Title** (600, 1.125rem, 1.5, -0.01em): sub-sections (h3); h4 is 600 at 1rem.
+- **Lede** (400, 1.125rem, 1.7, Graphite): the one-line page description under the title.
+- **Body** (400, 16px, 1.85): article prose within a 70ch measure, pretty wrapping. Tables use 14.5px with tabular numerals; callouts 15px.
 - **UI** (400 to 500, 13.5px to 14.5px): sidebar links, TOC, search results, meta.
 - **Label** (600, 12.5px): sidebar group titles, the "On this page" title, search hints. Sentence case, no tracking.
 - **Mono** (400, 13.5px, 1.65): code blocks; inline code is 0.86em.
+
+Line heights are set for Thai, which stacks vowels and tone marks above and below the line.
 
 ### Named Rules
 **The Weight Not Width Rule.** Hierarchy is built from fine weight steps (400, 500, 550, 600, 620, 650) and negative tracking on headings. No uppercase, no letter-spaced small caps.

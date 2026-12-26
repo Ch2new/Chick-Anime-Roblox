@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { MDXProvider } from '@mdx-js/react'
 import { site } from '../site.config'
+import { t } from './strings'
 import { findPage, pages } from './content'
 import { TopBar } from './components/TopBar'
 import { Sidebar } from './components/Sidebar'
@@ -20,7 +21,7 @@ export function App() {
   const [navOpen, setNavOpen] = useState(false)
 
   useEffect(() => {
-    document.title = page ? `${page.path === '/' ? site.docLabel : page.title} · ${site.gameName}` : `Not found · ${site.gameName}`
+    document.title = page ? `${page.path === '/' ? site.docLabel : page.title} · ${site.gameName}` : `${t.notFound.documentTitle} · ${site.gameName}`
   }, [page])
 
   // Scroll to the hash target on navigation, else to the top.
@@ -52,7 +53,7 @@ export function App() {
   return (
     <MDXProvider components={mdxComponents}>
       <a className="skip-link" href="#content">
-        Skip to content
+        {t.skipLink}
       </a>
       <TopBar onSearch={() => setSearchOpen(true)} onMenu={() => setNavOpen(true)} />
       <div className="frame">

@@ -168,7 +168,7 @@ components:
 
 This is the category-standard documentation site played straight, at the craft level of the best product docs. The design disappears into the answer: a cool, near-white ground, near-black ink, hairline borders and one calibrated accent. The reader is a developer with Roblox Studio open on the other half of the screen; every decision serves finding a number or rule in seconds and trusting it.
 
-Density is moderate and calm. Chrome is thin (a 56px top bar, a 260px sidebar, an optional "On this page" rail) and the article column holds to a 70ch measure. Depth comes from tone and hairlines, not shadow; the only lifted surface is the search dialog. The accent hue is a single config value (`accentHue` in `site.config.ts`, written to `--accent-h`) so the site can take on the game's key colour later without any other change. Light and dark follow the system, and dark is tuned to sit beside Studio's dark theme without glare.
+Density is moderate and calm. Chrome is thin (a 56px top bar, a 260px sidebar, an optional "ในหน้านี้" rail) and the article column holds to a 70ch measure. Depth comes from tone and hairlines, not shadow; the only lifted surface is the search dialog. The accent hue is a single config value (`accentHue` in `site.config.ts`, written to `--accent-h`) so the site can take on the game's key colour later without any other change. Light and dark follow the system, and dark is tuned to sit beside Studio's dark theme without glare.
 
 It refuses the novelty game-themed wiki skin and the dense fan-wiki infobox layout.
 
@@ -227,7 +227,7 @@ A restrained, slightly cool neutral system with one parameterised accent and a s
 - **Lede** (400, 1.125rem, 1.7, Graphite): the one-line page description under the title.
 - **Body** (400, 16px, 1.85): article prose within a 70ch measure, pretty wrapping. Tables use 14.5px with tabular numerals; callouts 15px.
 - **UI** (400 to 500, 13.5px to 14.5px): sidebar links, TOC, search results, meta.
-- **Label** (600, 12.5px): sidebar group titles, the "On this page" title, search hints. Sentence case, no tracking.
+- **Label** (600, 12.5px): sidebar group titles, the "ในหน้านี้" title, search hints. Sentence case, no tracking.
 - **Mono** (400, 13.5px, 1.65): code blocks; inline code is 0.86em.
 
 Line heights are set for Thai, which stacks vowels and tone marks above and below the line.
@@ -237,10 +237,10 @@ Line heights are set for Thai, which stacks vowels and tone marks above and belo
 
 ## Layout
 
-A three-column docs frame: sticky 56px top bar; sticky 260px sidebar with its own scroll; a main area (max 1180px, padding 40px 32px 96px 56px) split into the article column (70ch max) and a 216px sticky "On this page" rail with a 48px gap.
+A three-column docs frame: sticky 56px top bar; sticky 260px sidebar with its own scroll; a main area (max 1180px, padding 40px 32px 96px 56px) split into the article column (70ch max) and a 216px sticky "ในหน้านี้" rail with a 48px gap.
 
 Responsive behaviour is built for a half-screen split next to Studio:
-- **Under 1200px:** the TOC rail hides and a collapsible inline "On this page" disclosure appears under the page header; main padding becomes 36px 40px 88px.
+- **Under 1200px:** the TOC rail hides and a collapsible inline "ในหน้านี้" disclosure appears under the page header; main padding becomes 36px 40px 88px.
 - **Under 900px:** the sidebar hides; a menu button opens the same navigation as a 320px left drawer. The search trigger shrinks to content width. Main padding 28px 24px 72px.
 - **Under 560px:** the brand label hides, the search trigger collapses to a 34px icon, the pager stacks, and main padding is 24px 18px 64px.
 
@@ -265,14 +265,15 @@ Gently rounded, never pill-shaped except for status. Small controls (nav links, 
 ### Buttons
 - **Shape:** quiet, transparent controls with small corners (6px; 5px for copy).
 - **Icon button:** 34px square, Graphite icon, Soft Slate fill and Ink icon on hover, 150ms.
-- **Copy button (code):** 26px high, 12.5px label with icon, same hover as icon button; swaps to a check and "Copied" for 1.6s.
+- **Copy button (code):** 26px high, 12.5px label with icon, same hover as icon button; swaps from "คัดลอก" to a check and "คัดลอกแล้ว" for 1.6s.
 - **Focus:** every button uses the shared 2px accent-ring outline.
 
 ### Search trigger
-- **Style:** a field-shaped button in the top bar, 260px by 34px, Faint Slate fill, hairline border, 8px corners, search icon, "Search" text and a kbd hint (Ctrl K / Cmd K).
+- **Style:** a field-shaped button in the top bar, 260px by 34px, Faint Slate fill, hairline border, 8px corners, search icon, "ค้นหา" text and a kbd hint (Ctrl K / Cmd K).
 - **Hover:** border steps to Strong Hairline and text to Graphite.
 
 ### Status badge (signature)
+- **Labels:** "ยืนยันแล้ว" (Locked), "ฉบับร่าง" (Draft), "แนวคิด" (Idea).
 - **Style:** 22px pill, tint background, status-colour text at 12px weight 550, with a 7px currentColor dot. A native tooltip explains the status.
 - **Dot alone:** 6 to 7px dot next to sidebar links and section index entries, with an accessible label.
 
@@ -280,8 +281,8 @@ Gently rounded, never pill-shaped except for status. Small controls (nav links, 
 - **Style:** flex row, 17px icon, bold title line, 14px 16px padding, 8px corners, 1px border.
 - **Note:** Accent Wash ground, accent border at 25% alpha, Deep Accent icon and title.
 - **Tip:** Faint Slate ground, Strong Hairline border, Ink icon and title.
-- **Warning ("Watch out"):** warning tint ground, warning border at 30% alpha, red icon and title.
-- **To do:** Faint Slate ground, dashed Strong Hairline border, Graphite icon and title. Template pages carry one under the header.
+- **Warning ("ข้อควรระวัง"):** warning tint ground, warning border at 30% alpha, red icon and title.
+- **To do ("สิ่งที่ต้องทำ"):** Faint Slate ground, dashed Strong Hairline border, Graphite icon and title.
 
 ### Cards / Containers
 - **Code block:** Faint Slate, hairline frame, 8px corners, a 36px header row with language name and copy button, Shiki dual-theme highlighting.
@@ -293,7 +294,7 @@ Gently rounded, never pill-shaped except for status. Small controls (nav links, 
 
 ### Navigation
 - **Sidebar:** groups separated by 22px, each with a 12.5px weight-600 Ink title. Links are 14px Graphite with 5px 10px padding and 6px corners; hover fills Soft Slate; the current page is Deep Accent on Accent Wash at weight 500.
-- **On this page:** 13.5px Pewter links, nested items indented 12px; hover Ink; the current section is accent at weight 500.
+- **On this page ("ในหน้านี้"):** 13.5px Pewter links, nested items indented 12px; hover Ink; the current section is accent at weight 500.
 - **Mobile:** sidebar becomes a 320px drawer sliding in from the left over the scrim (220ms).
 
 ### Search dialog

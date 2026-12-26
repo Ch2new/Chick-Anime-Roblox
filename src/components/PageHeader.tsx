@@ -1,6 +1,5 @@
 import type { Page } from '../content'
 import { StatusBadge } from './StatusBadge'
-import { Callout } from './mdx'
 import { t } from '../strings'
 
 const fmt = new Intl.DateTimeFormat(t.dateLocale, { month: 'short', day: 'numeric', year: 'numeric' })
@@ -20,11 +19,6 @@ export function PageHeader({ page }: { page: Page }) {
           </span>
         )}
       </div>
-      {page.sample && (
-        <Callout type="todo" title={t.page.templateTitle}>
-          {t.page.templateBefore} <code>{page.file}</code>
-        </Callout>
-      )}
     </header>
   )
 }

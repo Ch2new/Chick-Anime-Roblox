@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import mdx from '@mdx-js/rollup'
 import remarkGfm from 'remark-gfm'
@@ -9,6 +9,8 @@ import rehypeShiki from '@shikijs/rehype'
 import { gddMeta } from './plugins/gdd-meta'
 
 export default defineConfig({
+  // Agent worktrees hold their own copies of the tests.
+  test: { exclude: ['**/node_modules/**', '**/.claude/**'] },
   plugins: [
     {
       enforce: 'pre',

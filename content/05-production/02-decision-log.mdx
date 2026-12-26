@@ -1,0 +1,49 @@
+---
+title: บันทึกการตัดสินใจ (Decision Log)
+description: ข้อที่ยืนยันแล้วและคำถามที่ยังเปิด พร้อมลิงก์ไปยังหน้าที่เกี่ยวข้อง
+status: idea
+---
+
+สถานะ <Status is="locked" /> สร้างตามได้เลย ส่วน <Status is="idea" /> คือคำถามที่ยังไม่มีคำตอบ อย่าเดาคำตอบเอาเอง
+
+## ตัดสินใจแล้ว
+
+| ID | การตัดสินใจ | สถานะ | ดูที่หน้า |
+|---|---|---|---|
+| D01 | Collection เป็นแกนหลัก Farming เป็นเครื่องยนต์ Defense เป็นแรงกดดันเบา ๆ ตอนกลางคืน ส่วน Customization และ Fishing อยู่หลัง MVP | <Status is="locked" /> | [แนวคิดและเสาหลัก](/overview/concept#เสาหลัก) |
+| D02 | เนื้อหา GDD เป็นภาษาไทย ศัพท์ระบบเป็นภาษาอังกฤษ | <Status is="locked" /> | [หน้าแรก](/#สรุปเกม) |
+| D03 | ไม่จำกัดเวลาเล่น ไม่มี energy ไม่มี daily cooldown | <Status is="locked" /> | [ผู้เล่นเป้าหมาย](/overview/players#เวลาเล่น) |
+| D05 | ตอน offline ไม่มีการผลิต การเติบโต การฟัก หรือการโจมตี | <Status is="locked" /> | [กฎทางเทคนิค](/production/technical-rules#กฎตอน-offline) |
+| D06 | ผู้เล่นเป้าหมายคือเด็กอายุ 9–14 ปี เล่นบนมือถือเป็นหลัก | <Status is="locked" /> | [ผู้เล่นเป้าหมาย](/overview/players#ใครเล่น) |
+| D07 | ชุบ (Revive) ฟรีเมื่อรอครบเวลาออนไลน์ (ไก่หายากรอนานกว่า) หรือจ่าย 10 Robux เพื่อชุบทันที ไม่มีทางชุบด้วยเงินในเกม | <Status is="locked" /> | [ไก่](/gameplay/chickens#การชุบ-revive) |
+| D08 | ไก่ตายจาก Threat เท่านั้น ความหิว (Hunger) ทำให้ผลิตช้าลงอย่างเดียว | <Status is="locked" /> | [ไก่](/gameplay/chickens#การตาย) |
+| D09 | ความหายาก (Rarity) คูณผลงาน ×1 ถึง ×3 และไก่หายากมี Ability เพิ่ม 1 อย่าง โดย Role เป็นตัวกำหนดงาน | <Status is="locked" /> | [ไก่](/gameplay/chickens#ความหายาก-rarity-และความสามารถพิเศษ-ability) |
+| D10 | จุดขายคือไก่สายพันธุ์ใต้ และ Threat กลางคืนจากความเชื่อพื้นบ้าน | <Status is="locked" /> | [ฉากและจุดขาย](/overview/setting-usp#จุดขาย) |
+| D11 | ใช้คำว่า “ตะกวด” และ “ไก่ยาม” ไม่มีไก่สู้กันเอง ผีเป็นแบบ cute-spooky | <Status is="locked" /> | [ศัตรู (Threats)](/world/threats#กฎเนื้อหาของ-threat) |
+| D12 | ฟักไข่นับเวลาออนไลน์เท่านั้น ไข่ทั่วไป 2–5 นาที ไข่หายาก 15–30 นาที Incubator ที่ดีกว่าฟักเร็วกว่า และอุณหภูมิปรับอัตโนมัติใน MVP | <Status is="locked" /> | [การฟัก](/gameplay/hatching#เวลาและกฎการฟัก) |
+
+D04 ไม่ได้ใช้ เรื่องความยาวรอบการเล่นถูกรวมเข้า D03 แล้ว
+
+## คำถามที่ยังเปิด
+
+### จากรอบ grill
+
+| ID | คำถาม | สถานะ | ดูที่หน้า |
+|---|---|---|---|
+| Q9 | ผู้เล่นทำอะไรซ้ำแล้วสนุก และหนึ่งรอบกลางวันกลางคืนยาวแค่ไหน | <Status is="idea" /> | [ลูปหลัก](/gameplay/core-loop#q9-วงจรกลางวันและกลางคืน) |
+| Q10 | การต่อสู้ซับซ้อนแค่ไหน | <Status is="idea" /> | [ศัตรู (Threats)](/world/threats#q10-การต่อสู้) |
+| Q11 | MVP มี Threat ชนิดใด | <Status is="idea" /> | [ศัตรู (Threats)](/world/threats#q11-threat-ใน-mvp) |
+| Q12 | MVP มี Trading หรือไม่ | <Status is="idea" /> | [ขอบเขต MVP](/production/mvp-scope#ไม่อยู่ใน-mvp) |
+| Q13 | ผู้เล่นเยี่ยมฟาร์มคนอื่นได้แค่ไหน | <Status is="idea" /> | [ขอบเขต MVP](/production/mvp-scope#การเยี่ยมฟาร์ม) |
+| Q14 | MVP มี Breeding หรือ Mutation หรือไม่ | <Status is="idea" /> | [ขอบเขต MVP](/production/mvp-scope#ไม่อยู่ใน-mvp) |
+
+### จาก concept draft
+
+เลขชุดนี้มาจาก Concept v0.1 และเขียนนำหน้าว่า “concept” เพราะ concept Q13 (ขนาดฟาร์ม) เป็นคนละข้อกับ Q13 จากรอบ grill (การเยี่ยมฟาร์ม)
+
+| ID | คำถาม | สถานะ | ดูที่หน้า |
+|---|---|---|---|
+| concept Q13 | จำกัดขนาดฟาร์มและจำนวนไก่อย่างไร | <Status is="idea" /> | [ความก้าวหน้า](/economy/progression#คำถามเปิด) |
+| concept Q15 | ทำฟาร์มอัตโนมัติได้มากแค่ไหน | <Status is="idea" /> | [ความก้าวหน้า](/economy/progression#คำถามเปิด) |
+| concept Q16 | อะไรจูงใจให้ใช้เงินต่อเนื่อง | <Status is="idea" /> | [เศรษฐกิจ](/economy/economy#ราคาและอัตรารายได้) |
+| concept Q17 | อัปเกรดครบแล้วกลับมาเล่นเพื่ออะไร | <Status is="idea" /> | [ความก้าวหน้า](/economy/progression#คำถามเปิด) |

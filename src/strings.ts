@@ -5,7 +5,8 @@
 import type { Status } from './content'
 
 export const t = {
-  dateLocale: 'th-TH',
+  /** Thai month names with Gregorian years. */
+  dateLocale: 'th-TH-u-ca-gregory',
   skipLink: 'ข้ามไปยังเนื้อหา',
   home: 'หน้าแรก',
 
@@ -36,9 +37,6 @@ export const t = {
 
   page: {
     updated: 'อัปเดตเมื่อ',
-    templateTitle: 'หน้าแม่แบบ',
-    /** Split around the file name, which is shown as code. */
-    templateBefore: 'หน้านี้ยังเป็นข้อความตัวอย่าง แทนที่ด้วยการออกแบบเกมของคุณใน',
     onThisPage: 'ในหน้านี้',
     sectionCount: (n: number) => `${n} หัวข้อ`,
     linkTo: (heading: string) => `ลิงก์ไปยัง ${heading}`,
@@ -84,4 +82,14 @@ export const t = {
   },
 
   table: 'ตาราง',
+
+  /** Sidebar group titles, keyed by content folder name without its number prefix. */
+  groups: {
+    overview: 'ภาพรวม',
+    gameplay: 'การเล่น',
+    world: 'โลกและภัย',
+    economy: 'เศรษฐกิจ',
+    production: 'การผลิต',
+    reference: 'อ้างอิง',
+  } as Record<string, string>,
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { findPage } from './content'
-import { internalLinks, renderPage } from './rendered'
+import { pages } from './content'
+import { expectThaiPage, internalLinks, renderPage } from './test-helpers'
 
 const PATH = '/production/decision-log'
 const rows = () => renderPage(PATH).match(/<tr[ >][\s\S]*?<\/tr>/g) ?? []
@@ -33,10 +33,41 @@ describe('decision log: open questions', () => {
     for (const target of targets) expect(target).toContain(id)
   })
 
+  it.each([
+    ['สายพันธุ์อะไรบ้าง', '/gameplay/chickens'],
+    ['ความหายากมีกี่ระดับ', '/gameplay/chickens'],
+    ['จึงชุบฟรี', '/gameplay/chickens'],
+    ['ครั้งละกี่ฟอง', '/gameplay/hatching'],
+    ['ราคาไข่สุ่ม', '/gameplay/hatching'],
+    ['Casual', '/overview/players'],
+    ['PC และ Tablet', '/overview/players'],
+    ['ผู้เล่นต่อ server', '/'],
+    ['ความเชื่อพื้นบ้านเรื่องไหน', '/overview/setting-usp'],
+    ['สกุลเงิน', '/economy/economy'],
+    ['DataStore', '/production/technical-rules'],
+    ['ป้องกันฟาร์มได้โดยไม่ต้องจ่าย Robux', '/economy/monetization'],
+    ['งานของแต่ละบทบาท', '/gameplay/chickens'],
+  ])('lists "%s" as open and links to %s', (question, path) => {
+    const found = rows().filter((r) => r.includes(question))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain('status-idea')
+    expect(internalLinks(found[0]).map((href) => href.split('#')[0])).toEqual([path])
+  })
+
+  it('links every page that has something open', () => {
+    const linked = rows()
+      .filter((r) => r.includes('status-idea'))
+      .flatMap(internalLinks)
+      .map((href) => href.split('#')[0])
+    // The log itself, and the writing guide, which only demonstrates the badges.
+    const skip = [PATH, '/reference/writing-pages']
+    const missing = pages
+      .filter((p) => !skip.includes(p.path) && renderPage(p.path).includes('status-idea'))
+      .filter((p) => !linked.includes(p.path))
+    expect(missing.map((p) => p.path)).toEqual([])
+  })
+
   it('has a Thai title and description and is filed under production', () => {
-    const page = findPage(PATH)
-    expect(page?.title).toMatch(/[\u0E00-\u0E7F]/)
-    expect(page?.description).toMatch(/[\u0E00-\u0E7F]/)
-    expect(page).toMatchObject({ status: 'idea', sample: false, group: 'การผลิต' })
+    expect(expectThaiPage(PATH, 'idea').group).toBe('การผลิต')
   })
 })

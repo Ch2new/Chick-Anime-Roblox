@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { findPage } from './content'
 import { search } from './search'
+import { expectThaiPage } from './test-helpers'
 
 const sources = import.meta.glob<string>('/content/**/*.mdx', { query: '?raw', import: 'default', eager: true })
-const thai = /[\u0E00-\u0E7F]/
 
 describe('world pages: search', () => {
   it('finds the Threats page when searching ตะกวด', () => {
@@ -13,13 +12,9 @@ describe('world pages: search', () => {
 
 describe('world pages: content', () => {
   it.each(['/gameplay/core-loop', '/gameplay/crops', '/world/weather', '/world/threats'])(
-    '%s has a Thai title, description and a status, and is not a template',
+    '%s has a Thai title, description and a status',
     (route) => {
-      const page = findPage(route)
-      expect(page?.title).toMatch(thai)
-      expect(page?.description).toMatch(thai)
-      expect(page?.status).toBeDefined()
-      expect(page?.sample).toBe(false)
+      expectThaiPage(route)
     },
   )
 

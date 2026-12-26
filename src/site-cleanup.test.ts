@@ -1,23 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { findPage, pages } from './content'
-import { internalLinks, renderPage } from './rendered'
-
-const thai = /[\u0E00-\u0E7F]/
+import { expectThaiPage, internalLinks, renderPage, thai } from './test-helpers'
 
 describe('no template content left', () => {
-  it('has no page marked sample', () => {
-    expect(pages.filter((p) => p.sample).map((p) => p.file)).toEqual([])
-  })
-
   it('gives every page a Thai title and description', () => {
-    const english = pages.filter((p) => !thai.test(p.title) && !thai.test(p.description ?? ''))
+    const english = pages.filter((p) => !thai.test(p.title) || !thai.test(p.description ?? ''))
     expect(english.map((p) => p.file)).toEqual([])
   })
 
   it('keeps the writing guide, in Thai, under the reference group', () => {
-    const page = findPage('/reference/writing-pages')
-    expect(page?.title).toMatch(thai)
-    expect(page).toMatchObject({ group: 'อ้างอิง', sample: false })
+    expect(expectThaiPage('/reference/writing-pages').group).toBe('อ้างอิง')
     expect(findPage('/using-this-site/writing-pages')).toBeUndefined()
   })
 })

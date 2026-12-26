@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { MDXProps } from 'mdx/types'
-import { groupTitles } from './groups'
+import { t } from './strings'
 import meta, { type MetaSection } from 'virtual:gdd-meta'
 
 export type Status = 'locked' | 'draft' | 'idea'
@@ -9,8 +9,6 @@ export interface Frontmatter {
   title?: string
   description?: string
   status?: Status
-  /** Marks template pages that still hold placeholder content. */
-  sample?: boolean
 }
 
 interface MdxModule {
@@ -26,7 +24,6 @@ export interface Page {
   title: string
   description?: string
   status?: Status
-  sample: boolean
   group?: string
   updated?: string
   sections: MetaSection[]
@@ -62,8 +59,7 @@ export const pages: Page[] = files.map((key) => {
     title: fm.title ?? humanize(parts[parts.length - 1]),
     description: fm.description,
     status: fm.status,
-    sample: fm.sample === true,
-    group: parts.length > 1 ? (groupTitles[stripOrder(parts[0])] ?? humanize(parts[0])) : undefined,
+    group: parts.length > 1 ? (t.groups[stripOrder(parts[0])] ?? humanize(parts[0])) : undefined,
     updated: meta[key]?.updated,
     sections: meta[key]?.sections ?? [],
     Component: mod.default,

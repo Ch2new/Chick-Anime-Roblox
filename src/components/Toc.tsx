@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react'
 import { ChevronRight } from 'lucide-react'
+import { t } from '../strings'
 
 interface Heading {
   id: string
@@ -64,8 +65,8 @@ export function Toc({ articleRef, pageKey }: { articleRef: RefObject<HTMLElement
   const { headings, active } = useHeadings(articleRef, pageKey)
   if (headings.length < 2) return <div className="toc" aria-hidden />
   return (
-    <nav className="toc" aria-label="On this page">
-      <h2 className="toc-title">On this page</h2>
+    <nav className="toc" aria-label={t.page.onThisPage}>
+      <h2 className="toc-title">{t.page.onThisPage}</h2>
       <TocList headings={headings} active={active} />
     </nav>
   )
@@ -79,10 +80,10 @@ export function InlineToc({ articleRef, pageKey }: { articleRef: RefObject<HTMLE
     <details className="toc-inline" key={pageKey}>
       <summary>
         <ChevronRight className="toc-inline-chevron" size={15} aria-hidden />
-        On this page
-        <span className="toc-inline-count">{headings.filter((h) => h.level === 2).length} sections</span>
+        {t.page.onThisPage}
+        <span className="toc-inline-count">{t.page.sectionCount(headings.filter((h) => h.level === 2).length)}</span>
       </summary>
-      <nav aria-label="On this page">
+      <nav aria-label={t.page.onThisPage}>
         <TocList headings={headings} />
       </nav>
     </details>

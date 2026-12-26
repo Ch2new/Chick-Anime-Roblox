@@ -4,11 +4,12 @@ import { site } from '../../site.config'
 import { ThemeToggle } from './ThemeToggle'
 
 import { modKey } from '../platform'
+import { t } from '../strings'
 
 export function TopBar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () => void }) {
   return (
     <header className="topbar">
-      <button className="icon-btn menu-btn" onClick={onMenu} aria-label="Open navigation">
+      <button className="icon-btn menu-btn" onClick={onMenu} aria-label={t.topBar.openNav}>
         <Menu size={18} aria-hidden />
       </button>
       <Link to="/" className="brand">
@@ -23,9 +24,9 @@ export function TopBar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
         <span className="brand-name">{site.gameName}</span>
         <span className="brand-label">{site.docLabel}</span>
       </Link>
-      <button className="search-trigger" onClick={onSearch} aria-label="Search the design doc">
+      <button className="search-trigger" onClick={onSearch} aria-label={t.topBar.searchDoc}>
         <Search size={15} aria-hidden />
-        <span className="search-trigger-text">Search</span>
+        <span className="search-trigger-text">{t.topBar.search}</span>
         <kbd>{modKey} K</kbd>
       </button>
       <ThemeToggle />

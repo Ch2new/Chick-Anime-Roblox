@@ -9,4 +9,8 @@ describe('search', () => {
       heading: 'Loop timing',
     })
   })
+
+  it('names the home page in Thai', () => {
+    expect(search('')[0]).toMatchObject({ path: '/', pageTitle: 'หน้าแรก' })
+  })
 })

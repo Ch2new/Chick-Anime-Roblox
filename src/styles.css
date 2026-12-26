@@ -410,6 +410,7 @@ kbd {
   font-size: 12px;
   font-weight: 550;
   line-height: 1;
+  white-space: nowrap;
   vertical-align: 0.1em;
   cursor: help;
 }

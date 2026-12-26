@@ -26,18 +26,19 @@ It is not a wiki or a pitch deck. It is a working reference that one person writ
 
 - Read in a browser beside Roblox Studio, often in a narrow window or half-screen split.
 - Content is written in Markdown/MDX in the repo and updated as the design changes.
-- English UI and content.
+- UI and content are in Thai, with system and technical terms kept in English (Hatchery, Rarity, DataStore) (D02).
 
 ## Capabilities and Constraints
 
 - Sections are driven by MDX files; adding a file adds a page.
 - Must stay readable at narrow widths (half of a laptop screen).
-- Undecided: the game's actual content, name, genre and systems. The user will supply these after setup. Never invent game facts; placeholder content must be clearly labeled as a sample.
+- Content is written in Thai with English system terms (D02). Terms follow `GLOSSARY.md`; page slugs stay ASCII.
+- The game is Southern Chicken Farm (working title). Never invent game facts: confirmed decisions are marked Locked, open questions are marked Idea, and both are listed on the Decision Log page.
 - Undecided: deploy target.
 
 ## Evidence on Hand
 
-None yet. The repository was empty at setup. No game content, art, logo or name assets have been supplied.
+A Thai concept draft (v0.1), treated as a proposal, and the confirmed decisions D01–D12 (D04 unused). No art or logo assets have been supplied.
 
 ## Product Principles
 

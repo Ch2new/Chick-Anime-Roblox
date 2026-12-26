@@ -8,6 +8,7 @@ The design doc for this Roblox game, as a small website. Every page is a Markdow
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static site in dist/
+npm test         # content and search tests
 ```
 
 ## Edit it

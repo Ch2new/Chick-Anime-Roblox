@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react'
 import { queryTerms, search, type Entry } from '../search'
+import { t } from '../strings'
 
 function snippet(text: string, terms: string[]): string {
   if (!text) return ''
@@ -71,7 +72,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     <dialog
       ref={dialog}
       className="search"
-      aria-label="Search"
+      aria-label={t.search.label}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
@@ -82,8 +83,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             ref={input}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search mechanics, items, numbers…"
-            aria-label="Search the design doc"
+            placeholder={t.search.placeholder}
+            aria-label={t.search.inputLabel}
             role="combobox"
             aria-expanded={results.length > 0}
             aria-controls={results.length ? 'search-results' : undefined}
@@ -95,7 +96,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         {results.length ? (
           <ul className="search-results" id="search-results" role="listbox" ref={list}>
-            {!terms.length && <li className="search-hint" role="presentation">Pages</li>}
+            {!terms.length && <li className="search-hint" role="presentation">{t.search.pages}</li>}
             {results.map((e, i) => (
               <li
                 key={e.key}
@@ -124,7 +125,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </ul>
         ) : (
           <p className="search-empty">
-            Nothing matches “{query}”. Try a shorter word or a different term.
+            {t.search.empty(query)}
           </p>
         )}
       </div>

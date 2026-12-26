@@ -7,11 +7,13 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import rehypeSlug from 'rehype-slug'
 import rehypeShiki from '@shikijs/rehype'
 import { gddMeta } from './plugins/gdd-meta'
+import { glossary } from './plugins/glossary'
 
 export default defineConfig({
   // Agent worktrees hold their own copies of the tests.
   test: { exclude: ['**/node_modules/**', '**/.claude/**'] },
   plugins: [
+    glossary(),
     {
       enforce: 'pre',
       ...mdx({

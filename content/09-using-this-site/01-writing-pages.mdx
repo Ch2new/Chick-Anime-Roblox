@@ -1,0 +1,103 @@
+---
+title: Writing pages
+description: How to add, order and format pages. Every component this site supports, in one place.
+status: locked
+---
+
+## Add a page
+
+Every page is one `.mdx` file in `content/`. Save a file and the site picks it up, including the sidebar, search and the previous and next links.
+
+```text
+content/
+  index.mdx                 → Home page
+  02-gameplay/              → sidebar group "Gameplay"
+    01-core-loop.mdx        → /gameplay/core-loop
+    02-mechanics.mdx        → /gameplay/mechanics
+```
+
+The number prefixes (`01-`, `02-`) set the order and are hidden from titles and addresses.
+
+## Frontmatter
+
+Start each file with a short header:
+
+```yaml
+---
+title: Combat
+description: One line saying what this page answers.
+status: draft
+---
+```
+
+| Field | Required | What it does |
+|---|---|---|
+| `title` | No | Page title. Defaults to the file name. |
+| `description` | No | The line under the title, also used in search. |
+| `status` | No | `locked`, `draft` or `idea`. Shows a badge and a dot in the sidebar. |
+| `sample` | No | `true` shows the "Template page" notice. Remove it once the page holds real design. |
+
+## Status
+
+Use status to mark how settled a decision is. You can put one inline next to any heading or table cell, too: <Status is="draft" />
+
+```mdx
+<Status is="locked" />
+```
+
+## Callouts
+
+<Note>
+  Use a note for context the reader should know before going on.
+</Note>
+
+<Tip>
+  Use a tip for a shortcut or a better way to build something.
+</Tip>
+
+<Warning>
+  Use a warning for anything that breaks saves, the economy, or players' trust.
+</Warning>
+
+<Todo>
+  Use a to-do for a decision you still have to make.
+</Todo>
+
+```mdx
+<Note>Text</Note>   <Tip>Text</Tip>   <Warning>Text</Warning>   <Todo>Text</Todo>
+<Callout type="tip" title="Custom title">Text</Callout>
+```
+
+## Tables
+
+Markdown tables suit stats and prices. Put a colon on the right of the divider (`--:`) to right-align a column of numbers.
+
+| Example item | Price | Speed bonus |
+|---|--:|--:|
+| Sample boots | 250 | +2 |
+| Sample wings | 1,200 | +6 |
+
+## Code
+
+Fence code with a language for highlighting. Luau is supported.
+
+```luau
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = 16
+	end
+end)
+```
+
+## Links and images
+
+Link to another page with its address, for example [Core loop](/gameplay/core-loop), or to a heading on it with `#`, for example [Loop timing](/gameplay/core-loop#loop-timing).
+
+Put images in `public/images/` and reference them as `![Alt text](/images/name.png)`.
+
+## Search
+
+Press <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd> anywhere. Search covers page titles, descriptions, headings and body text.

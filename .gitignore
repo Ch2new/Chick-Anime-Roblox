@@ -1,0 +1,9 @@
+node_modules
+dist
+.impeccable/tmp
+.impeccable/review
+.impeccable/mocks
+*.local
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+.claude/worktrees/

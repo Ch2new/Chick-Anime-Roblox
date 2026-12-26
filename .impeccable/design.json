@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T07:34:02.822Z",
+  "title": "Design System: Game Design Doc",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Calibrated Accent",
+        "canonical": "oklch(0.52 0.19 var(--accent-h))",
+        "dark": "oklch(0.75 0.13 var(--accent-h))",
+        "tonalRamp": [
+          "oklch(0.15 0.032 255)",
+          "oklch(0.26 0.101 255)",
+          "oklch(0.37 0.171 255)",
+          "oklch(0.48 0.190 255)",
+          "oklch(0.6 0.190 255)",
+          "oklch(0.72 0.177 255)",
+          "oklch(0.84 0.101 255)",
+          "oklch(0.95 0.032 255)"
+        ],
+        "note": "Hue is site.config.ts accentHue (default 255)."
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Deep Accent",
+        "canonical": "oklch(0.45 0.19 var(--accent-h))",
+        "dark": "oklch(0.82 0.11 var(--accent-h))",
+        "tonalRamp": [
+          "oklch(0.15 0.032 255)",
+          "oklch(0.26 0.101 255)",
+          "oklch(0.37 0.171 255)",
+          "oklch(0.48 0.190 255)",
+          "oklch(0.6 0.190 255)",
+          "oklch(0.72 0.177 255)",
+          "oklch(0.84 0.101 255)",
+          "oklch(0.95 0.032 255)"
+        ]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Accent Wash",
+        "canonical": "oklch(0.965 0.025 var(--accent-h))",
+        "dark": "oklch(0.27 0.04 var(--accent-h))",
+        "tonalRamp": [
+          "oklch(0.15 0.008 255)",
+          "oklch(0.26 0.027 255)",
+          "oklch(0.37 0.045 255)",
+          "oklch(0.48 0.050 255)",
+          "oklch(0.6 0.050 255)",
+          "oklch(0.72 0.047 255)",
+          "oklch(0.84 0.027 255)",
+          "oklch(0.95 0.008 255)"
+        ]
+      },
+      "accent-ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "oklch(0.52 0.19 var(--accent-h) / 0.45)",
+        "dark": "oklch(0.75 0.13 var(--accent-h) / 0.5)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 255)",
+          "oklch(0.26 0.101 255)",
+          "oklch(0.37 0.171 255)",
+          "oklch(0.48 0.190 255)",
+          "oklch(0.6 0.190 255)",
+          "oklch(0.72 0.177 255)",
+          "oklch(0.84 0.101 255)",
+          "oklch(0.95 0.032 255)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.995 0.002 260)",
+        "dark": "oklch(0.195 0.006 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 260)",
+          "oklch(0.26 0.005 260)",
+          "oklch(0.37 0.009 260)",
+          "oklch(0.48 0.010 260)",
+          "oklch(0.6 0.010 260)",
+          "oklch(0.72 0.009 260)",
+          "oklch(0.84 0.005 260)",
+          "oklch(0.95 0.002 260)"
+        ]
+      },
+      "bg-subtle": {
+        "role": "neutral",
+        "displayName": "Faint Slate",
+        "canonical": "oklch(0.975 0.004 260)",
+        "dark": "oklch(0.215 0.007 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 260)",
+          "oklch(0.26 0.005 260)",
+          "oklch(0.37 0.009 260)",
+          "oklch(0.48 0.010 260)",
+          "oklch(0.6 0.010 260)",
+          "oklch(0.72 0.009 260)",
+          "oklch(0.84 0.005 260)",
+          "oklch(0.95 0.002 260)"
+        ]
+      },
+      "bg-muted": {
+        "role": "neutral",
+        "displayName": "Soft Slate",
+        "canonical": "oklch(0.955 0.006 260)",
+        "dark": "oklch(0.245 0.008 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 260)",
+          "oklch(0.26 0.006 260)",
+          "oklch(0.37 0.011 260)",
+          "oklch(0.48 0.012 260)",
+          "oklch(0.6 0.012 260)",
+          "oklch(0.72 0.011 260)",
+          "oklch(0.84 0.006 260)",
+          "oklch(0.95 0.002 260)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.22 0.016 262)",
+        "dark": "oklch(0.93 0.005 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 262)",
+          "oklch(0.26 0.009 262)",
+          "oklch(0.37 0.014 262)",
+          "oklch(0.48 0.016 262)",
+          "oklch(0.6 0.016 262)",
+          "oklch(0.72 0.015 262)",
+          "oklch(0.84 0.009 262)",
+          "oklch(0.95 0.003 262)"
+        ]
+      },
+      "fg-muted": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(0.45 0.016 262)",
+        "dark": "oklch(0.74 0.01 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 262)",
+          "oklch(0.26 0.009 262)",
+          "oklch(0.37 0.014 262)",
+          "oklch(0.48 0.016 262)",
+          "oklch(0.6 0.016 262)",
+          "oklch(0.72 0.015 262)",
+          "oklch(0.84 0.009 262)",
+          "oklch(0.95 0.003 262)"
+        ]
+      },
+      "fg-subtle": {
+        "role": "neutral",
+        "displayName": "Pewter",
+        "canonical": "oklch(0.54 0.014 262)",
+        "dark": "oklch(0.65 0.012 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 262)",
+          "oklch(0.26 0.007 262)",
+          "oklch(0.37 0.013 262)",
+          "oklch(0.48 0.014 262)",
+          "oklch(0.6 0.014 262)",
+          "oklch(0.72 0.013 262)",
+          "oklch(0.84 0.007 262)",
+          "oklch(0.95 0.002 262)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.915 0.007 262)",
+        "dark": "oklch(0.29 0.008 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 262)",
+          "oklch(0.26 0.005 262)",
+          "oklch(0.37 0.009 262)",
+          "oklch(0.48 0.010 262)",
+          "oklch(0.6 0.010 262)",
+          "oklch(0.72 0.009 262)",
+          "oklch(0.84 0.005 262)",
+          "oklch(0.95 0.002 262)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(0.86 0.009 262)",
+        "dark": "oklch(0.36 0.01 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 262)",
+          "oklch(0.26 0.006 262)",
+          "oklch(0.37 0.011 262)",
+          "oklch(0.48 0.012 262)",
+          "oklch(0.6 0.012 262)",
+          "oklch(0.72 0.011 262)",
+          "oklch(0.84 0.006 262)",
+          "oklch(0.95 0.002 262)"
+        ]
+      },
+      "locked": {
+        "role": "tertiary",
+        "displayName": "Locked Green",
+        "canonical": "oklch(0.52 0.13 155)",
+        "dark": "oklch(0.76 0.13 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.022 155)",
+          "oklch(0.26 0.069 155)",
+          "oklch(0.37 0.117 155)",
+          "oklch(0.48 0.130 155)",
+          "oklch(0.6 0.130 155)",
+          "oklch(0.72 0.121 155)",
+          "oklch(0.84 0.069 155)",
+          "oklch(0.95 0.022 155)"
+        ],
+        "note": "Design status only."
+      },
+      "locked-tint": {
+        "role": "tertiary",
+        "displayName": "Locked Wash",
+        "canonical": "oklch(0.96 0.035 155)",
+        "dark": "oklch(0.26 0.04 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 155)",
+          "oklch(0.26 0.027 155)",
+          "oklch(0.37 0.045 155)",
+          "oklch(0.48 0.050 155)",
+          "oklch(0.6 0.050 155)",
+          "oklch(0.72 0.047 155)",
+          "oklch(0.84 0.027 155)",
+          "oklch(0.95 0.008 155)"
+        ]
+      },
+      "draft": {
+        "role": "tertiary",
+        "displayName": "Draft Amber",
+        "canonical": "oklch(0.5 0.12 70)",
+        "dark": "oklch(0.8 0.12 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 70)",
+          "oklch(0.26 0.064 70)",
+          "oklch(0.37 0.108 70)",
+          "oklch(0.48 0.120 70)",
+          "oklch(0.6 0.120 70)",
+          "oklch(0.72 0.112 70)",
+          "oklch(0.84 0.064 70)",
+          "oklch(0.95 0.020 70)"
+        ],
+        "note": "Design status only."
+      },
+      "draft-tint": {
+        "role": "tertiary",
+        "displayName": "Draft Wash",
+        "canonical": "oklch(0.965 0.04 85)",
+        "dark": "oklch(0.27 0.04 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 85)",
+          "oklch(0.26 0.027 85)",
+          "oklch(0.37 0.045 85)",
+          "oklch(0.48 0.050 85)",
+          "oklch(0.6 0.050 85)",
+          "oklch(0.72 0.047 85)",
+          "oklch(0.84 0.027 85)",
+          "oklch(0.95 0.008 85)"
+        ]
+      },
+      "idea": {
+        "role": "tertiary",
+        "displayName": "Idea Violet",
+        "canonical": "oklch(0.52 0.1 300)",
+        "dark": "oklch(0.76 0.1 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 300)",
+          "oklch(0.26 0.053 300)",
+          "oklch(0.37 0.090 300)",
+          "oklch(0.48 0.100 300)",
+          "oklch(0.6 0.100 300)",
+          "oklch(0.72 0.093 300)",
+          "oklch(0.84 0.053 300)",
+          "oklch(0.95 0.017 300)"
+        ],
+        "note": "Design status only."
+      },
+      "idea-tint": {
+        "role": "tertiary",
+        "displayName": "Idea Wash",
+        "canonical": "oklch(0.965 0.025 300)",
+        "dark": "oklch(0.26 0.035 300)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 300)",
+          "oklch(0.26 0.021 300)",
+          "oklch(0.37 0.036 300)",
+          "oklch(0.48 0.040 300)",
+          "oklch(0.6 0.040 300)",
+          "oklch(0.72 0.037 300)",
+          "oklch(0.84 0.021 300)",
+          "oklch(0.95 0.007 300)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Studio Red",
+        "canonical": "oklch(0.52 0.19 25)",
+        "dark": "oklch(0.76 0.14 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 25)",
+          "oklch(0.26 0.101 25)",
+          "oklch(0.37 0.171 25)",
+          "oklch(0.48 0.190 25)",
+          "oklch(0.6 0.190 25)",
+          "oklch(0.72 0.177 25)",
+          "oklch(0.84 0.101 25)",
+          "oklch(0.95 0.032 25)"
+        ],
+        "note": "Warning callout only; fixed hue, not the accent."
+      },
+      "warning-tint": {
+        "role": "secondary",
+        "displayName": "Warning Wash",
+        "canonical": "oklch(0.97 0.02 25)",
+        "dark": "oklch(0.26 0.04 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 25)",
+          "oklch(0.26 0.021 25)",
+          "oklch(0.37 0.036 25)",
+          "oklch(0.48 0.040 25)",
+          "oklch(0.6 0.040 25)",
+          "oklch(0.72 0.037 25)",
+          "oklch(0.84 0.021 25)",
+          "oklch(0.95 0.007 25)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title (h1) only; 1.75rem under 560px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Prose h2 with hover anchor."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Prose h3."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-line page description under the title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose within the 70ch measure."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Sidebar links, TOC, search results, meta."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Group titles and small headings; sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks and literal values only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pop",
+        "value": "0 24px 48px -12px oklch(0.2 0.02 262 / 0.22), 0 2px 6px oklch(0.2 0.02 262 / 0.08)",
+        "dark": "0 24px 56px -12px oklch(0 0 0 / 0.6), 0 0 0 1px var(--border)",
+        "purpose": "Search dialog panel only."
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "topbar-glass",
+        "value": "background: oklch(from var(--bg) l c h / 0.88); backdrop-filter: saturate(1.4) blur(10px)",
+        "purpose": "Sticky top bar only."
+      },
+      {
+        "name": "scrim",
+        "value": "oklch(0.2 0.02 262 / 0.32)",
+        "dark": "oklch(0.1 0.01 262 / 0.6)",
+        "purpose": "Dialog and drawer backdrop."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--accent-ring); outline-offset: 2px",
+        "purpose": "All :focus-visible."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dialog, drawer and disclosure motion."
+      },
+      {
+        "name": "hover",
+        "value": "120ms to 150ms colour/background transitions",
+        "purpose": "Links, nav, buttons."
+      },
+      {
+        "name": "pop-in",
+        "value": "180ms, from opacity 0, translateY(-6px) scale(0.985)",
+        "purpose": "Search dialog open."
+      },
+      {
+        "name": "slide-in",
+        "value": "220ms, from translateX(-100%)",
+        "purpose": "Navigation drawer open."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 1ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "toc",
+        "value": "1200px",
+        "purpose": "Below: TOC rail hides, inline contents shows."
+      },
+      {
+        "name": "drawer",
+        "value": "900px",
+        "purpose": "Below: sidebar becomes drawer."
+      },
+      {
+        "name": "compact",
+        "value": "560px",
+        "purpose": "Below: brand label hides, search collapses to icon, pager stacks."
+      }
+    ],
+    "themes": {
+      "light": "default; follows prefers-color-scheme",
+      "dark": ":root[data-theme='dark']; tuned to sit beside Roblox Studio's dark theme"
+    }
+  },
+  "components": [
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Grouped section links with status dots; current page on accent wash.",
+      "html": "<nav class=\"ds-nav\"><p class=\"ds-nav-title\">Core systems</p><a class=\"ds-nav-link\" href=\"#\"><span>Combat</span><span class=\"ds-dot ds-locked\"></span></a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><span>Economy</span><span class=\"ds-dot ds-draft\"></span></a><a class=\"ds-nav-link\" href=\"#\"><span>Pets</span><span class=\"ds-dot ds-idea\"></span></a></nav>",
+      "css": ".ds-nav{width:240px;font-family:var(--font-sans)}.ds-nav-title{margin:0 0 6px;padding:0 10px;font-size:12.5px;font-weight:600;color:var(--fg)}.ds-nav-link{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:var(--radius-sm);font-size:14px;line-height:1.45;color:var(--fg-muted);text-decoration:none;transition:background-color 120ms,color 120ms}.ds-nav-link span:first-child{flex:1}.ds-nav-link:hover{color:var(--fg);background:var(--bg-muted)}.ds-nav-link[aria-current='page']{color:var(--accent-strong);background:var(--accent-tint);font-weight:500}.ds-nav-link:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}.ds-dot{width:6px;height:6px;border-radius:50%;background:currentColor}.ds-locked{color:var(--locked)}.ds-draft{color:var(--draft)}.ds-idea{color:var(--idea)}"
+    },
+    {
+      "name": "Search Trigger",
+      "kind": "input",
+      "refersTo": "search-trigger",
+      "description": "Field-shaped button in the top bar that opens search (Ctrl K).",
+      "html": "<button class=\"ds-search-trigger\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><span class=\"ds-st-text\">Search</span><kbd class=\"ds-kbd\">Ctrl K</kbd></button>",
+      "css": ".ds-search-trigger{display:flex;align-items:center;gap:8px;width:260px;height:34px;padding:0 6px 0 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-subtle);color:var(--fg-subtle);font:inherit;font-size:14px;cursor:pointer;transition:border-color 150ms,color 150ms}.ds-search-trigger:hover{border-color:var(--border-strong);color:var(--fg-muted)}.ds-search-trigger:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}.ds-st-text{margin-right:auto}.ds-kbd{font-size:11.5px;font-weight:500;line-height:1;padding:3px 5px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg-subtle)}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Transparent 34px control for menu and theme toggle.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Toggle theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button>",
+      "css": ".ds-icon-btn{display:inline-grid;place-items:center;width:34px;height:34px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--fg-muted);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-icon-btn:hover{background:var(--bg-muted);color:var(--fg)}.ds-icon-btn:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "status-locked",
+      "description": "Design status pills; the only semantic colour in nav and page meta.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-status ds-s-locked\"><span class=\"ds-sdot\"></span>Locked</span><span class=\"ds-status ds-s-draft\"><span class=\"ds-sdot\"></span>Draft</span><span class=\"ds-status ds-s-idea\"><span class=\"ds-sdot\"></span>Idea</span></div>",
+      "css": ".ds-row{display:flex;gap:10px}.ds-status{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:550;line-height:1}.ds-sdot{width:7px;height:7px;border-radius:50%;background:currentColor}.ds-s-locked{color:var(--locked);background:var(--locked-tint)}.ds-s-draft{color:var(--draft);background:var(--draft-tint)}.ds-s-idea{color:var(--idea);background:var(--idea-tint)}"
+    },
+    {
+      "name": "Callouts",
+      "kind": "card",
+      "refersTo": "callout-note",
+      "description": "Note (accent), tip (neutral), warning (red 25), to do (dashed neutral).",
+      "html": "<div class=\"ds-stack\"><aside class=\"ds-callout ds-c-note\"><span class=\"ds-ci\">i</span><div><p class=\"ds-ct\">Note</p><p class=\"ds-cb\">Drop rates are per player, not per server.</p></div></aside><aside class=\"ds-callout ds-c-tip\"><span class=\"ds-ci\">*</span><div><p class=\"ds-ct\">Tip</p><p class=\"ds-cb\">Tune this in the config module.</p></div></aside><aside class=\"ds-callout ds-c-warning\"><span class=\"ds-ci\">!</span><div><p class=\"ds-ct\">Watch out</p><p class=\"ds-cb\">Changing this resets saved data.</p></div></aside><aside class=\"ds-callout ds-c-todo\"><span class=\"ds-ci\">o</span><div><p class=\"ds-ct\">To do</p><p class=\"ds-cb\">Decide the cap before launch.</p></div></aside></div>",
+      "css": ".ds-stack{display:grid;gap:12px;max-width:560px}.ds-callout{display:flex;gap:12px;padding:14px 16px;border:1px solid;border-radius:var(--radius);font-size:15px;line-height:1.6}.ds-ci{flex:none;width:17px;font-weight:700;text-align:center}.ds-ct{margin:0 0 2px;font-weight:600}.ds-cb{margin:0;color:var(--fg)}.ds-c-note{background:var(--accent-tint);border-color:oklch(from var(--accent) l c h / 0.25)}.ds-c-note .ds-ci,.ds-c-note .ds-ct{color:var(--accent-strong)}.ds-c-tip{background:var(--bg-subtle);border-color:var(--border-strong)}.ds-c-tip .ds-ci,.ds-c-tip .ds-ct{color:var(--fg)}.ds-c-warning{background:var(--warning-tint);border-color:oklch(from var(--warning) l c h / 0.3)}.ds-c-warning .ds-ci,.ds-c-warning .ds-ct{color:var(--warning)}.ds-c-todo{background:var(--bg-subtle);border-color:var(--border-strong);border-style:dashed}.ds-c-todo .ds-ci,.ds-c-todo .ds-ct{color:var(--fg-muted)}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "Framed code with language header and copy button.",
+      "html": "<figure class=\"ds-code\"><figcaption class=\"ds-code-head\"><span>Luau</span><button class=\"ds-copy\">Copy</button></figcaption><pre class=\"ds-pre\">local MAX_PETS = 12</pre></figure>",
+      "css": ".ds-code{margin:0;max-width:560px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-subtle);overflow:hidden}.ds-code-head{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 6px 0 14px;border-bottom:1px solid var(--border);font-size:12.5px;font-weight:500;color:var(--fg-subtle)}.ds-copy{height:26px;padding:0 8px;border:0;border-radius:5px;background:transparent;font:inherit;font-size:12.5px;color:var(--fg-subtle);cursor:pointer;transition:background-color 120ms,color 120ms}.ds-copy:hover{background:var(--bg-muted);color:var(--fg)}.ds-copy:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}.ds-pre{margin:0;padding:14px 16px;font-family:var(--font-mono);font-size:13.5px;line-height:1.65;color:var(--fg)}"
+    },
+    {
+      "name": "Pager Card",
+      "kind": "card",
+      "refersTo": "pager-link",
+      "description": "Previous/next page link at the article foot.",
+      "html": "<a class=\"ds-pager\" href=\"#\"><span class=\"ds-pager-dir\">Next</span><span class=\"ds-pager-title\">Progression</span></a>",
+      "css": ".ds-pager{display:flex;flex-direction:column;gap:2px;width:260px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:border-color 150ms}.ds-pager:hover{border-color:var(--accent)}.ds-pager:focus-visible{outline:2px solid var(--accent-ring);outline-offset:2px}.ds-pager-dir{font-size:12.5px;color:var(--fg-subtle)}.ds-pager-title{font-weight:550;color:var(--fg)}"
+    },
+    {
+      "name": "Search Panel",
+      "kind": "custom",
+      "refersTo": "search-panel",
+      "description": "The one lifted surface: search dialog with results.",
+      "html": "<div class=\"ds-sp\"><div class=\"ds-sf\"><input class=\"ds-si\" placeholder=\"Search the design doc\"></div><ul class=\"ds-sr\"><li class=\"ds-res\" aria-selected=\"true\"><span class=\"ds-rt\">Egg hatching</span><span class=\"ds-rx\">Each egg rolls on the <mark class=\"ds-mk\">rarity</mark> table once.</span></li><li class=\"ds-res\"><span class=\"ds-rt\">Rarity tiers</span><span class=\"ds-rx\">Five tiers from Common to Mythic.</span></li></ul></div>",
+      "css": ".ds-sp{width:520px;border-radius:var(--radius-lg);background:var(--bg);box-shadow:var(--shadow-pop);overflow:hidden}.ds-sf{display:flex;align-items:center;height:54px;padding:0 14px;border-bottom:1px solid var(--border)}.ds-si{flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:16px;caret-color:var(--accent)}.ds-si::placeholder{color:var(--fg-subtle)}.ds-sr{list-style:none;margin:0;padding:8px}.ds-res{display:flex;flex-direction:column;padding:9px 10px;border-radius:var(--radius);cursor:pointer}.ds-res:hover{background:var(--bg-muted)}.ds-res[aria-selected='true']{background:var(--accent-tint)}.ds-rt{font-size:14.5px;font-weight:550;color:var(--fg)}.ds-rx{margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--fg-muted)}.ds-mk{background:transparent;color:var(--accent-strong);font-weight:650;text-decoration:underline;text-decoration-color:oklch(from var(--accent) l c h / 0.45);text-underline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reference Beside the Workbench",
+    "overview": "This is the category-standard documentation site played straight, at the craft level of the best product docs. The design disappears into the answer: a cool, near-white ground, near-black ink, hairline borders and one calibrated accent. The reader is a developer with Roblox Studio open on the other half of the screen; every decision serves finding a number or rule in seconds and trusting it.\n\nDensity is moderate and calm. Chrome is thin (a 56px top bar, a 260px sidebar, an optional \"On this page\" rail) and the article column holds to a 70ch measure. Depth comes from tone and hairlines, not shadow; the only lifted surface is the search dialog. The accent hue is a single config value (`accentHue` in `site.config.ts`, written to `--accent-h`) so the site can take on the game's key colour later without any other change. Light and dark follow the system, and dark is tuned to sit beside Studio's dark theme without glare.\n\nIt refuses the novelty game-themed wiki skin and the dense fan-wiki infobox layout.",
+    "keyCharacteristics": [
+      "One accent, hue-parameterised, used for links, current location and focus.",
+      "Design status (Locked, Draft, Idea) is the only semantic colour in navigation and page meta.",
+      "Hairline borders and tonal steps carry all structure; flat surfaces at rest.",
+      "One family (Geist) for UI and reading; Geist Mono only for code and values.",
+      "Built for the half-screen split: drawer under 900px, inline contents under 1200px."
+    ],
+    "rules": [
+      {
+        "name": "The One Dial Rule",
+        "body": "The accent is driven by a single hue value. Never hard-code an accent colour; derive it from `--accent-h` (or `oklch(from var(--accent) ...)` for alpha variants).",
+        "section": "colors"
+      },
+      {
+        "name": "The Reserved Status Rule",
+        "body": "Green, amber and violet mean Locked, Draft and Idea, and nothing else. Callouts never borrow them: note uses the accent, tip is neutral, warning is red at hue 25, to do is dashed neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Not Width Rule",
+        "body": "Hierarchy is built from fine weight steps (400, 500, 550, 600, 620, 650) and negative tracking on headings. No uppercase, no letter-spaced small caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Only the search dialog casts a shadow. Cards, callouts, code blocks, the pager and the drawer stay flat and are framed by hairlines.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do derive every accent use from `--accent-h`, including alpha variants via `oklch(from var(--accent) l c h / a)`.",
+      "Do keep green, amber and violet for Locked, Draft and Idea status only.",
+      "Do use note (accent), tip (neutral), warning (red, hue 25) and to do (dashed neutral) for callouts.",
+      "Do frame content with 1px hairlines and tonal steps (bg, bg-subtle, bg-muted) rather than shadows.",
+      "Do hold article text to the 70ch measure and test every page at half-screen width.",
+      "Do give every interactive element the shared 2px accent-ring focus outline.",
+      "Do use Geist Mono only for code and literal values."
+    ],
+    "donts": [
+      "Don't cast a shadow on anything but the search dialog.",
+      "Don't give callouts or other UI the status colours.",
+      "Don't add uppercase, tracked labels above headings; headings stand on their own.",
+      "Don't skin the site as a game-themed wiki or add fan-wiki infobox layouts.",
+      "Don't hard-code a hue for the accent anywhere in components."
+    ]
+  }
+}

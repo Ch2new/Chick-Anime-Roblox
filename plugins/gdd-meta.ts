@@ -1,0 +1,103 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+import GithubSlugger from 'github-slugger'
+import type { Plugin } from 'vite'
+
+/**
+ * Exposes `virtual:gdd-meta`: per content file, its last-changed date
+ * (git commit date, falling back to file mtime) and a plain-text,
+ * per-heading search index.
+ */
+const VIRTUAL_ID = 'virtual:gdd-meta'
+const RESOLVED_ID = '\0' + VIRTUAL_ID
+
+interface Section {
+  heading: string
+  slug: string
+  text: string
+}
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) return walk(full)
+    return name.endsWith('.mdx') || name.endsWith('.md') ? [full] : []
+  })
+}
+
+function lastChanged(file: string): string {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    if (out) return out
+  } catch {
+    // not a git repo or git missing
+  }
+  return statSync(file).mtime.toISOString()
+}
+
+function plain(md: string): string {
+  return md
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[*_~>#|]/g, ' ')
+    .replace(/^\s*[-+]\s+/gm, '')
+    .replace(/-{3,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function index(source: string): Section[] {
+  const body = source
+    .replace(/^---[\s\S]*?\n---\s*\n/, '')
+    .replace(/^(import|export)\s.*$/gm, '')
+    .replace(/```[\s\S]*?```/g, '')
+  const slugger = new GithubSlugger()
+  const sections: Section[] = [{ heading: '', slug: '', text: '' }]
+  for (const line of body.split('\n')) {
+    const m = /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line)
+    if (m) {
+      const heading = plain(m[2])
+      sections.push({ heading, slug: slugger.slug(heading), text: '' })
+    } else {
+      sections[sections.length - 1].text += line + '\n'
+    }
+  }
+  return sections
+    .map((s) => ({ ...s, text: plain(s.text) }))
+    .filter((s) => s.heading || s.text)
+}
+
+export function gddMeta(contentDir = 'content'): Plugin {
+  let root = process.cwd()
+  return {
+    name: 'gdd-meta',
+    configResolved(config) {
+      root = config.root
+    },
+    resolveId(id) {
+      if (id === VIRTUAL_ID) return RESOLVED_ID
+    },
+    load(id) {
+      if (id !== RESOLVED_ID) return
+      const dir = resolve(root, contentDir)
+      const meta: Record<string, { updated: string; sections: Section[] }> = {}
+      for (const file of walk(dir)) {
+        this.addWatchFile(file)
+        const key = '/' + relative(root, file).split('\\').join('/')
+        meta[key] = { updated: lastChanged(file), sections: index(readFileSync(file, 'utf8')) }
+      }
+      return `export default ${JSON.stringify(meta)}`
+    },
+    handleHotUpdate({ file, server }) {
+      if (!/\.mdx?$/.test(file)) return
+      const mod = server.moduleGraph.getModuleById(RESOLVED_ID)
+      if (mod) server.moduleGraph.invalidateModule(mod)
+    },
+  }
+}

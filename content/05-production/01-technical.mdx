@@ -1,0 +1,33 @@
+---
+title: Technical design
+description: Architecture, data saving, networking and performance budgets.
+status: idea
+sample: true
+---
+
+## Architecture
+
+How scripts are organised between `ServerScriptService`, `ReplicatedStorage` and `StarterPlayerScripts`.
+
+## Data
+
+What is saved per player, and the DataStore keys.
+
+```luau
+-- Example shape of saved player data
+local DEFAULT_DATA = {
+	coins = 0,
+	level = 1,
+	inventory = {},
+}
+```
+
+## Remotes
+
+| Remote | Direction | Payload | Validated on server |
+|---|---|---|---|
+| TBD | Client → Server | TBD | Yes |
+
+## Performance budget
+
+Target part count, maximum players per server, and the minimum device you test on.

@@ -4,6 +4,7 @@ import type { MDXComponents } from 'mdx/types'
 import { Check, CircleDashed, Copy, Info, Lightbulb, Link2, TriangleAlert } from 'lucide-react'
 import { groups, type Status } from '../content'
 import { StatusBadge, StatusDot } from './StatusBadge'
+import { t } from '../strings'
 
 /* ---------- Headings with anchor links ---------- */
 
@@ -20,7 +21,7 @@ function heading(Tag: 'h2' | 'h3') {
       <Tag id={id} data-title={textOf(children)} {...rest}>
         {children}
         {id && (
-          <a className="anchor" href={`#${id}`} aria-label={`Link to ${textOf(children)}`}>
+          <a className="anchor" href={`#${id}`} aria-label={t.page.linkTo(textOf(children))}>
             <Link2 size={15} aria-hidden />
           </a>
         )}
@@ -49,7 +50,7 @@ function A({ href = '', children, ...rest }: ComponentProps<'a'>) {
 
 /* ---------- Code blocks ---------- */
 
-const langNames: Record<string, string> = { luau: 'Luau', lua: 'Lua', ts: 'TypeScript', json: 'JSON', bash: 'Shell', yaml: 'YAML', mdx: 'MDX', text: 'Text' }
+const langNames: Record<string, string> = { luau: 'Luau', lua: 'Lua', ts: 'TypeScript', json: 'JSON', bash: 'Shell', yaml: 'YAML', mdx: 'MDX', text: t.code.plainText }
 
 function Pre({ children, ...rest }: ComponentProps<'pre'>) {
   const ref = useRef<HTMLPreElement>(null)
@@ -71,9 +72,9 @@ function Pre({ children, ...rest }: ComponentProps<'pre'>) {
     <figure className="code">
       <figcaption className="code-head">
         <span>{langNames[lang] ?? lang}</span>
-        <button className="code-copy" onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
+        <button className="code-copy" onClick={copy} aria-label={copied ? t.code.copied : t.code.copyCode}>
           {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
+          <span>{copied ? t.code.copied : t.code.copy}</span>
         </button>
       </figcaption>
       <pre ref={ref} {...rest}>
@@ -87,7 +88,7 @@ function Pre({ children, ...rest }: ComponentProps<'pre'>) {
 
 function Table(props: ComponentProps<'table'>) {
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label="Table">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={t.table}>
       <table {...props} />
     </div>
   )
@@ -98,10 +99,10 @@ function Table(props: ComponentProps<'table'>) {
 type CalloutType = 'note' | 'tip' | 'warning' | 'todo'
 
 const calloutMeta: Record<CalloutType, { label: string; Icon: typeof Info }> = {
-  note: { label: 'Note', Icon: Info },
-  tip: { label: 'Tip', Icon: Lightbulb },
-  warning: { label: 'Watch out', Icon: TriangleAlert },
-  todo: { label: 'To do', Icon: CircleDashed },
+  note: { label: t.callout.note, Icon: Info },
+  tip: { label: t.callout.tip, Icon: Lightbulb },
+  warning: { label: t.callout.warning, Icon: TriangleAlert },
+  todo: { label: t.callout.todo, Icon: CircleDashed },
 }
 
 export function Callout({ type = 'note', title, children }: { type?: CalloutType; title?: string; children: ReactNode }) {

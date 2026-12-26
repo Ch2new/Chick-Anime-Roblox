@@ -83,14 +83,3 @@ for (const page of pages) {
 export const findPage = (path: string) =>
   pages.find((p) => p.path === (path.replace(/\/+$/, '') || '/'))
 
-export const statusLabel: Record<Status, string> = {
-  locked: 'Locked',
-  draft: 'Draft',
-  idea: 'Idea',
-}
-
-export const statusHint: Record<Status, string> = {
-  locked: 'Decided. Safe to build.',
-  draft: 'In progress. Numbers may change.',
-  idea: 'Not decided yet.',
-}

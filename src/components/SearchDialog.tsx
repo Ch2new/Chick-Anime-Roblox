@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react'
 import { pages } from '../content'
+import { t } from '../strings'
 
 interface Entry {
   key: string
@@ -16,7 +17,7 @@ const entries: Entry[] = pages.flatMap((p) => {
   const base: Entry = {
     key: p.path,
     path: p.path,
-    pageTitle: p.path === '/' ? 'Home' : p.title,
+    pageTitle: p.path === '/' ? t.home : p.title,
     heading: '',
     text: [p.description, p.sections.find((s) => !s.heading)?.text].filter(Boolean).join(' '),
     group: p.group,
@@ -32,13 +33,13 @@ function score(e: Entry, terms: string[]): number {
   const heading = e.heading.toLowerCase()
   const text = e.text.toLowerCase()
   let total = 0
-  for (const t of terms) {
+  for (const term of terms) {
     let s = 0
-    if (heading.startsWith(t) || (!e.heading && title.startsWith(t))) s = 12
-    else if (heading.includes(t)) s = 8
-    else if (!e.heading && title.includes(t)) s = 8
-    else if (title.includes(t)) s = 3
-    else if (text.includes(t)) s = 1
+    if (heading.startsWith(term) || (!e.heading && title.startsWith(term))) s = 12
+    else if (heading.includes(term)) s = 8
+    else if (!e.heading && title.includes(term)) s = 8
+    else if (title.includes(term)) s = 3
+    else if (text.includes(term)) s = 1
     if (!s) return 0
     total += s
   }
@@ -48,14 +49,14 @@ function score(e: Entry, terms: string[]): number {
 function snippet(text: string, terms: string[]): string {
   if (!text) return ''
   const lower = text.toLowerCase()
-  const hit = terms.map((t) => lower.indexOf(t)).filter((i) => i >= 0).sort((a, b) => a - b)[0] ?? 0
+  const hit = terms.map((term) => lower.indexOf(term)).filter((i) => i >= 0).sort((a, b) => a - b)[0] ?? 0
   const start = Math.max(0, hit - 40)
   return (start > 0 ? '…' : '') + text.slice(start, start + 140) + (start + 140 < text.length ? '…' : '')
 }
 
 function Highlight({ text, terms }: { text: string; terms: string[] }) {
   if (!terms.length) return <>{text}</>
-  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
+  const re = new RegExp(`(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
   return (
     <>
       {text.split(re).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}
@@ -121,7 +122,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     <dialog
       ref={dialog}
       className="search"
-      aria-label="Search"
+      aria-label={t.search.label}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
@@ -132,8 +133,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             ref={input}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search mechanics, items, numbers…"
-            aria-label="Search the design doc"
+            placeholder={t.search.placeholder}
+            aria-label={t.search.inputLabel}
             role="combobox"
             aria-expanded={results.length > 0}
             aria-controls={results.length ? 'search-results' : undefined}
@@ -145,7 +146,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         {results.length ? (
           <ul className="search-results" id="search-results" role="listbox" ref={list}>
-            {!terms.length && <li className="search-hint" role="presentation">Pages</li>}
+            {!terms.length && <li className="search-hint" role="presentation">{t.search.pages}</li>}
             {results.map((e, i) => (
               <li
                 key={e.key}
@@ -174,7 +175,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </ul>
         ) : (
           <p className="search-empty">
-            Nothing matches “{query}”. Try a shorter word or a different term.
+            {t.search.empty(query)}
           </p>
         )}
       </div>

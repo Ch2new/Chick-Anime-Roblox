@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { MDXProps } from 'mdx/types'
+import { groupTitles } from './groups'
 import meta, { type MetaSection } from 'virtual:gdd-meta'
 
 export type Status = 'locked' | 'draft' | 'idea'
@@ -62,7 +63,7 @@ export const pages: Page[] = files.map((key) => {
     description: fm.description,
     status: fm.status,
     sample: fm.sample === true,
-    group: parts.length > 1 ? humanize(parts[0]) : undefined,
+    group: parts.length > 1 ? (groupTitles[stripOrder(parts[0])] ?? humanize(parts[0])) : undefined,
     updated: meta[key]?.updated,
     sections: meta[key]?.sections ?? [],
     Component: mod.default,

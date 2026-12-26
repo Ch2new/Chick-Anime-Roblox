@@ -1,8 +1,9 @@
 import type { Page } from '../content'
 import { StatusBadge } from './StatusBadge'
 import { Callout } from './mdx'
+import { t } from '../strings'
 
-const fmt = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' })
+const fmt = new Intl.DateTimeFormat(t.dateLocale, { month: 'short', day: 'numeric', year: 'numeric' })
 
 export function PageHeader({ page }: { page: Page }) {
   const updated = page.updated ? new Date(page.updated) : null
@@ -15,13 +16,13 @@ export function PageHeader({ page }: { page: Page }) {
         {page.group && <span>{page.group}</span>}
         {updated && (
           <span>
-            Updated <time dateTime={page.updated}>{fmt.format(updated)}</time>
+            {t.page.updated} <time dateTime={page.updated}>{fmt.format(updated)}</time>
           </span>
         )}
       </div>
       {page.sample && (
-        <Callout type="todo" title="Template page">
-          This page holds placeholder text. Replace it with your game's design in <code>{page.file}</code>.
+        <Callout type="todo" title={t.page.templateTitle}>
+          {t.page.templateBefore} <code>{page.file}</code>
         </Callout>
       )}
     </header>

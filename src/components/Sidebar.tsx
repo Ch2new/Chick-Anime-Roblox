@@ -4,10 +4,11 @@ import { X } from 'lucide-react'
 import { groups } from '../content'
 import { site } from '../../site.config'
 import { StatusDot } from './StatusBadge'
+import { t } from '../strings'
 
 function NavList({ current }: { current?: string }) {
   return (
-    <nav aria-label="Design doc sections" className="nav">
+    <nav aria-label={t.nav.sections} className="nav">
       {groups.map((group) => (
         <div className="nav-group" key={group.title || 'root'}>
           {group.title && <h2 className="nav-group-title">{group.title}</h2>}
@@ -19,7 +20,7 @@ function NavList({ current }: { current?: string }) {
                   className="nav-link"
                   aria-current={page.path === current ? 'page' : undefined}
                 >
-                  <span className="nav-link-text">{page.path === '/' ? 'Home' : page.title}</span>
+                  <span className="nav-link-text">{page.path === '/' ? t.home : page.title}</span>
                   <StatusDot status={page.status} />
                 </Link>
               </li>
@@ -49,14 +50,14 @@ export function Sidebar({ current, open, onClose }: { current?: string; open: bo
       <dialog
         ref={dialog}
         className="drawer"
-        aria-label="Navigation"
+        aria-label={t.nav.drawer}
         onClose={onClose}
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <div className="drawer-panel">
           <div className="drawer-head">
             <span className="brand-name">{site.gameName}</span>
-            <button className="icon-btn" onClick={onClose} aria-label="Close navigation">
+            <button className="icon-btn" onClick={onClose} aria-label={t.nav.close}>
               <X size={18} aria-hidden />
             </button>
           </div>

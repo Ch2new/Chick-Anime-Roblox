@@ -1,23 +1,42 @@
 ---
-title: Core loop
-description: The repeating cycle of actions at the heart of the game, from seconds to days.
+title: ลูปหลัก (Core Loop)
+description: วงจรกลางวันและกลางคืนที่เสนอไว้ เชื่อมการทำฟาร์ม การฟักไข่ และการป้องกันฟาร์ม
 status: idea
-sample: true
 ---
 
-## The loop
+ฟาร์มเป็นแหล่งสร้างรายได้ที่หล่อเลี้ยงการสะสมไก่ และภัยกลางคืนทำให้บทบาทของไก่มีความหมาย (D01) <Status is="locked" />
 
-Describe the cycle in one line, for example *action → reward → upgrade → harder action*.
+## วงจรหลัก
 
-1. **Do:** what the player does most of the time
-2. **Get:** what they earn from it
-3. **Spend:** what they turn it into
-4. **Grow:** how that makes the next loop different
+ข้อเสนอจาก concept <Status is="idea" />
 
-## Loop timing
+1. เลี้ยงไก่และปลูกผัก
+2. เก็บผลผลิต (Produce)
+3. ขายเพื่อรับเงิน
+4. อัปเกรดฟาร์ม
+5. ฟักไข่หรือซื้อไก่ แล้วเริ่มรอบใหม่
 
-| Loop | Length | What happens |
+สภาพอากาศและการป้องกันฟาร์มแทรกเข้ามาระหว่างกิจกรรม
+
+## Q9: วงจรกลางวันและกลางคืน
+
+<Status is="idea" /> คำถามที่ยังเปิด: ผู้เล่นทำอะไรซ้ำแล้วสนุก และหนึ่งรอบยาวแค่ไหน
+
+ตัวเลขทั้งหมดในหัวข้อนี้เป็นข้อเสนอ ยังไม่ใช่การตัดสินใจ
+
+| ช่วง | ความยาวที่เสนอ | สิ่งที่เกิดขึ้น |
 |---|---|---|
-| Moment to moment | seconds | TBD |
-| Session | minutes | TBD |
-| Long term | days and weeks | TBD |
+| กลางวัน | 8 นาที | ดูแลไก่ ปลูกผัก เก็บผลผลิต ขาย และอัปเกรด |
+| กลางคืน | 3 นาที | ป้องกันฟาร์มจาก Threat |
+| รุ่งเช้า | ยังไม่กำหนด | เปิดไข่ |
+
+## กติกาที่ตัดสินแล้ว
+
+- **D03** <Status is="locked" /> ไม่จำกัดเวลาเล่นต่อครั้ง ไม่มีพลังงาน (energy) และไม่มี cooldown รายวัน
+- **D05** <Status is="locked" /> ตอนออฟไลน์ไม่มีการผลิต ไม่มีการเติบโตของพืช ไม่มีการฟัก และไม่ถูกโจมตี
+
+## หน้าที่เกี่ยวข้อง
+
+- [พืชผล](/gameplay/crops)
+- [สภาพอากาศและกลางวันกลางคืน](/world/weather)
+- [ศัตรู (Threats)](/world/threats)

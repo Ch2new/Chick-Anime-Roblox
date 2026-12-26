@@ -1,4 +1,5 @@
 import { pages } from './content'
+import { t } from './strings'
 
 /** One searchable target: a page, or a section under one of its headings. */
 export interface Entry {
@@ -14,7 +15,7 @@ const entries: Entry[] = pages.flatMap((p) => {
   const base: Entry = {
     key: p.path,
     path: p.path,
-    pageTitle: p.path === '/' ? 'Home' : p.title,
+    pageTitle: p.path === '/' ? t.home : p.title,
     heading: '',
     text: [p.description, p.sections.find((s) => !s.heading)?.text].filter(Boolean).join(' '),
     group: p.group,
@@ -30,13 +31,13 @@ function score(e: Entry, terms: string[]): number {
   const heading = e.heading.toLowerCase()
   const text = e.text.toLowerCase()
   let total = 0
-  for (const t of terms) {
+  for (const term of terms) {
     let s = 0
-    if (heading.startsWith(t) || (!e.heading && title.startsWith(t))) s = 12
-    else if (heading.includes(t)) s = 8
-    else if (!e.heading && title.includes(t)) s = 8
-    else if (title.includes(t)) s = 3
-    else if (text.includes(t)) s = 1
+    if (heading.startsWith(term) || (!e.heading && title.startsWith(term))) s = 12
+    else if (heading.includes(term)) s = 8
+    else if (!e.heading && title.includes(term)) s = 8
+    else if (title.includes(term)) s = 3
+    else if (text.includes(term)) s = 1
     if (!s) return 0
     total += s
   }

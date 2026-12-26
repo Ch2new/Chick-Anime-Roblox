@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Monitor, Moon, Sun } from 'lucide-react'
+import { t } from '../strings'
 
 type Mode = 'system' | 'light' | 'dark'
 const order: Mode[] = ['system', 'light', 'dark']
-const label: Record<Mode, string> = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' }
+const label: Record<Mode, string> = t.theme
 
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -33,7 +34,7 @@ export function ThemeToggle() {
     <button
       className="icon-btn"
       onClick={() => setMode(next)}
-      aria-label={`${label[mode]}. Switch to ${label[next].toLowerCase()}`}
+      aria-label={t.theme.switchTo(label[mode], label[next])}
       title={label[mode]}
     >
       <Icon size={17} aria-hidden />

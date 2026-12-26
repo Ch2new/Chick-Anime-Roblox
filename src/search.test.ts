@@ -3,10 +3,14 @@ import { search } from './search'
 
 describe('search', () => {
   it('returns the section under a known heading', () => {
-    expect(search('Loop timing')[0]).toMatchObject({
-      path: '/gameplay/core-loop#loop-timing',
-      pageTitle: 'Core loop',
-      heading: 'Loop timing',
+    expect(search('ฝนกับการรดน้ำ')[0]).toMatchObject({
+      path: '/gameplay/crops#ฝนกับการรดน้ำ',
+      pageTitle: 'พืชผล (Crops)',
+      heading: 'ฝนกับการรดน้ำ',
     })
+  })
+
+  it('names the home page in Thai', () => {
+    expect(search('')[0]).toMatchObject({ path: '/', pageTitle: 'หน้าแรก' })
   })
 })

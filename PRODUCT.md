@@ -38,7 +38,7 @@ It is not a wiki or a pitch deck. It is a working reference that one person writ
 
 ## Evidence on Hand
 
-A Thai concept draft (v0.1), treated as a proposal, and the confirmed decisions D01–D12 (D04 unused). Art on the asset page (`/production/assets`) is AI-generated concept art, not approved game design. The brand mark is a simple egg.
+A Thai concept draft (v0.1), treated as a proposal, and the confirmed decisions D01–D25 (D04 unused). Art on the asset page (`/production/assets`) is AI-generated concept art, not approved game design. The brand mark is a simple egg.
 
 ## Product Principles
 

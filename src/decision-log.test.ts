@@ -11,7 +11,7 @@ const row = (id: string) => rows().find((r) => new RegExp(`<td[^>]*>${id}</td>`)
 const linkedPages = (r: string) => internalLinks(r).map((href) => renderPage(href.split('#')[0]))
 
 describe('decision log: confirmed decisions', () => {
-  const ids = ['D01', 'D02', 'D03', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12']
+  const ids = ['D01', 'D02', 'D03', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D20', 'D21', 'D22', 'D23', 'D24', 'D25']
 
   it.each(ids)('lists %s as confirmed and links to the page that applies it', (id) => {
     const r = row(id)
@@ -23,7 +23,7 @@ describe('decision log: confirmed decisions', () => {
 })
 
 describe('decision log: open questions', () => {
-  const ids = ['Q9', 'Q10', 'Q11', 'Q12', 'Q13', 'Q14', 'concept Q13', 'concept Q15', 'concept Q16', 'concept Q17']
+  const ids = ['concept Q13', 'concept Q15', 'concept Q16', 'concept Q17']
 
   it.each(ids)('lists %s as open and links to the page that raises it', (id) => {
     const r = row(id)
@@ -34,8 +34,8 @@ describe('decision log: open questions', () => {
   })
 
   it.each([
-    ['สายพันธุ์อะไรบ้าง', '/gameplay/chickens'],
-    ['ความหายากมีกี่ระดับ', '/gameplay/chickens'],
+    ['ระดับความหายากดูต่างกัน', '/gameplay/chickens'],
+    ['ราคาผสมพันธุ์', '/gameplay/chickens'],
     ['จึงชุบฟรี', '/gameplay/chickens'],
     ['ครั้งละกี่ฟอง', '/gameplay/hatching'],
     ['ราคาไข่สุ่ม', '/gameplay/hatching'],

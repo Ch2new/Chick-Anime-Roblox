@@ -21,4 +21,13 @@ Search with `Ctrl K` or `/`.
 
 ## Deploy
 
+The site is hosted on Firebase Hosting (project `chick-roblox-sim`): https://chick-roblox-sim.web.app
+
+```bash
+npm i -g firebase-tools && firebase login   # once per machine
+npm run deploy                              # tests, builds, then publishes
+```
+
+### Other hosts
+
 `dist/` is a static site. Vercel (`vercel.json`), Netlify (`public/_redirects`) and GitHub Pages (`404.html` copied at build time) all work as they are. To serve from a subpath, build with `vite build --base=/repo-name/`.

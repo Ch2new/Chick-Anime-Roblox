@@ -34,6 +34,8 @@ export const block = (path: string, text: string) => {
 /** Internal links in rendered HTML, decoded, e.g. "/world/threats#q10-การต่อสู้". */
 export const internalLinks = (html: string) =>
   [...html.matchAll(/<a [^>]*href="(\/(?!\/)[^"]*)"/g)].map((m) => decodeURIComponent(m[1]))
+    // Image downloads are files, not pages; assets.test.ts checks they exist.
+    .filter((href) => !href.startsWith('/images/'))
 
 /** Routes (without anchors) that search returns for a query. */
 export const pathsFor = (query: string) => search(query).map((e) => e.path.split('#')[0])

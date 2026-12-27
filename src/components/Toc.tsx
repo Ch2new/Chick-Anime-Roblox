@@ -8,7 +8,7 @@ interface Heading {
   level: number
 }
 
-function useHeadings(articleRef: RefObject<HTMLElement | null>, pageKey: string) {
+export function useHeadings(articleRef: RefObject<HTMLElement | null>, pageKey: string) {
   const [headings, setHeadings] = useState<Heading[]>([])
   const [active, setActive] = useState('')
 
@@ -46,7 +46,7 @@ function useHeadings(articleRef: RefObject<HTMLElement | null>, pageKey: string)
   return { headings, active }
 }
 
-function TocList({ headings, active }: { headings: Heading[]; active?: string }) {
+export function TocList({ headings, active }: { headings: Heading[]; active?: string }) {
   return (
     <ul>
       {headings.map((h) => (

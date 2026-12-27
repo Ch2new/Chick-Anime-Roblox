@@ -22,6 +22,14 @@ export const t = {
     close: 'ปิดเมนูนำทาง',
   },
 
+  mobileBar: {
+    label: 'แถบเครื่องมือ',
+    menu: 'เมนู',
+    search: 'ค้นหา',
+    toTop: 'กลับขึ้นบนสุด',
+    closeSections: 'ปิดรายการหัวข้อ',
+  },
+
   theme: {
     system: 'ธีมตามระบบ',
     light: 'ธีมสว่าง',
@@ -54,6 +62,7 @@ export const t = {
     inputLabel: 'ค้นหาในเอกสารออกแบบ',
     placeholder: 'ค้นหาระบบ ไอเทม ตัวเลข…',
     pages: 'หน้าทั้งหมด',
+    close: 'ปิดการค้นหา',
     empty: (query: string) => `ไม่พบ “${query}” ลองใช้คำที่สั้นลงหรือคำอื่น`,
   },
 
@@ -82,6 +91,11 @@ export const t = {
   },
 
   table: 'ตาราง',
+
+  asset: {
+    download: 'ดาวน์โหลด',
+    downloadFile: (name: string) => `ดาวน์โหลดรูป ${name}`,
+  },
 
   /** Sidebar group titles, keyed by content folder name without its number prefix. */
   groups: {

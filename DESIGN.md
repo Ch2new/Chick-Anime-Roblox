@@ -177,7 +177,7 @@ It refuses the novelty game-themed wiki skin and the dense fan-wiki infobox layo
 - Design status (Locked, Draft, Idea) is the only semantic colour in navigation and page meta.
 - Hairline borders and tonal steps carry all structure; flat surfaces at rest.
 - One family (Geist, with Noto Sans Thai for Thai script) for UI and reading; Geist Mono only for code and values.
-- Built for the half-screen split: drawer under 900px, inline contents under 1200px.
+- Built for the half-screen split: drawer under 900px, inline contents under 1200px. Under 700px a phone layout adds a bottom bar.
 
 ## Colors
 
@@ -242,7 +242,10 @@ A three-column docs frame: sticky 56px top bar; sticky 260px sidebar with its ow
 Responsive behaviour is built for a half-screen split next to Studio:
 - **Under 1200px:** the TOC rail hides and a collapsible inline "ในหน้านี้" disclosure appears under the page header; main padding becomes 36px 40px 88px.
 - **Under 900px:** the sidebar hides; a menu button opens the same navigation as a 320px left drawer. The search trigger shrinks to content width. Main padding 28px 24px 72px.
-- **Under 560px:** the brand label hides, the search trigger collapses to a 34px icon, the pager stacks, and main padding is 24px 18px 64px.
+- **Under 700px (phones):** a fixed 58px bottom bar (เมนู, ค้นหา, ในหน้านี้) replaces the top bar's menu button and search trigger. ในหน้านี้ opens a bottom sheet, and search fills the screen.
+- **Under 560px:** the brand label hides, the pager stacks, and tables of three or more columns restack into one block per row.
+
+On coarse pointers (touch), controls are at least 44px high at any width.
 
 Vertical rhythm in prose: 16px between paragraphs and lists, 6px between list items, 20 to 24px around tables, code and callouts, 48px above h2, 32px above h3, 64px above the page footer. Anchor scroll offset is the top bar height plus 24px.
 
@@ -264,7 +267,7 @@ Gently rounded, never pill-shaped except for status. Small controls (nav links, 
 
 ### Buttons
 - **Shape:** quiet, transparent controls with small corners (6px; 5px for copy).
-- **Icon button:** 34px square, Graphite icon, Soft Slate fill and Ink icon on hover, 150ms.
+- **Icon button:** 34px square (44px on touch), Graphite icon, Soft Slate fill and Ink icon on hover, 150ms.
 - **Copy button (code):** 26px high, 12.5px label with icon, same hover as icon button; swaps from "คัดลอก" to a check and "คัดลอกแล้ว" for 1.6s.
 - **Focus:** every button uses the shared 2px accent-ring outline.
 
@@ -290,12 +293,17 @@ Gently rounded, never pill-shaped except for status. Small controls (nav links, 
 - **Pager card:** hairline frame, 8px corners, 12px 16px padding; direction label in Pewter, title in Ink 550; border turns accent on hover.
 
 ### Inputs / Fields
-- **Search field:** 54px row inside the dialog, borderless input at 16px, accent caret, Pewter placeholder, hairline under the row.
+- **Search field:** 54px row inside the dialog (58px on phones), borderless input at 16px, accent caret, Pewter placeholder, hairline under the row.
 
 ### Navigation
 - **Sidebar:** groups separated by 22px, each with a 12.5px weight-600 Ink title. Links are 14px Graphite with 5px 10px padding and 6px corners; hover fills Soft Slate; the current page is Deep Accent on Accent Wash at weight 500.
 - **On this page ("ในหน้านี้"):** 13.5px Pewter links, nested items indented 12px; hover Ink; the current section is accent at weight 500.
-- **Mobile:** sidebar becomes a 320px drawer sliding in from the left over the scrim (220ms).
+- **Narrow:** sidebar becomes a 320px drawer sliding in from the left over the scrim (220ms).
+- **Bottom bar (phones):** three equal buttons, 20px icon over a 12px label, Paper ground with a hairline on top.
+- **Section sheet (phones):** slides up from the bottom (220ms), at most 75% of the screen height, 12px top corners, hairline frame, no shadow; ends with a กลับขึ้นบนสุด button.
+
+### Asset card
+- Grid of cards at least 132px wide with 12px gaps; hairline frame, 8px corners, 12px padding. Square thumbnail on Faint Slate, label (14px 550), file name in Mono, and a bordered download button.
 
 ### Search dialog
 - **Style:** 640px max panel 12vh from the top, Paper ground, 12px corners, Pop shadow. Results are 8px-rounded rows with icon, title (14.5px 550), page name and a two-line excerpt; the selected row takes Accent Wash with an enter hint. Matches are bold Deep Accent with an accent underline rather than a highlighter fill.

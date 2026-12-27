@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { groups } from '../content'
 import { site } from '../../site.config'
 import { StatusDot } from './StatusBadge'
+import { useModalDialog } from './useModalDialog'
 import { t } from '../strings'
 
-function NavList({ current }: { current?: string }) {
+function NavList({ current, onSelect }: { current?: string; onSelect?: () => void }) {
   return (
     <nav aria-label={t.nav.sections} className="nav">
       {groups.map((group) => (
@@ -17,6 +17,7 @@ function NavList({ current }: { current?: string }) {
               <li key={page.path}>
                 <Link
                   to={page.path}
+                  onClick={onSelect}
                   className="nav-link"
                   aria-current={page.path === current ? 'page' : undefined}
                 >
@@ -33,14 +34,8 @@ function NavList({ current }: { current?: string }) {
 }
 
 export function Sidebar({ current, open, onClose }: { current?: string; open: boolean; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const d = dialog.current
-    if (!d) return
-    if (open && !d.open) d.showModal()
-    if (!open && d.open) d.close()
-  }, [open])
+  // Start the list at the page being read, not at the top.
+  const dialog = useModalDialog(open, (d) => d.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' }))
 
   return (
     <>
@@ -61,7 +56,7 @@ export function Sidebar({ current, open, onClose }: { current?: string; open: bo
               <X size={18} aria-hidden />
             </button>
           </div>
-          {open && <NavList current={current} />}
+          {open && <NavList current={current} onSelect={onClose} />}
         </div>
       </dialog>
     </>

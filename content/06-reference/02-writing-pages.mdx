@@ -101,6 +101,14 @@ end)
 
 รูปภาพให้วางไว้ใน `public/images/` แล้วอ้างถึงด้วย `![คำอธิบายรูป](/images/name.png)`
 
+## คลังรูป Asset
+
+ใช้ `<AssetGallery>` แสดงรูปพร้อมปุ่มดาวน์โหลด โดยระบุหมวดใน `group` รายชื่อรูปและชื่อภาษาไทยอยู่ใน `src/asset-list.ts` และไฟล์ PNG อยู่ใน `public/images/assets/` (รูปเต็ม) กับ `public/images/assets/thumbs/` (รูปย่อ)
+
+```mdx
+<AssetGallery group="chickens" />
+```
+
 ## การค้นหา
 
 กด <kbd>Ctrl</kbd> <kbd>K</kbd> หรือ <kbd>/</kbd> จากหน้าไหนก็ได้ การค้นหาครอบคลุมชื่อหน้า คำอธิบาย หัวข้อ และเนื้อหา

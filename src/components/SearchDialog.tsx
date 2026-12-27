@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { CornerDownLeft, FileText, Hash, Search } from 'lucide-react'
+import { CornerDownLeft, FileText, Hash, Search, X } from 'lucide-react'
 import { queryTerms, search, type Entry } from '../search'
+import { useModalDialog } from './useModalDialog'
 import { t } from '../strings'
 
 function snippet(text: string, terms: string[]): string {
@@ -23,24 +24,18 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
 }
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
   const navigate = useNavigate()
 
-  useEffect(() => {
-    const d = dialog.current
-    if (!d) return
-    if (open && !d.open) {
-      d.showModal()
-      setQuery('')
-      setSelected(0)
-      requestAnimationFrame(() => input.current?.focus())
-    }
-    if (!open && d.open) d.close()
-  }, [open])
+  const dialog = useModalDialog(open, () => {
+    setQuery('')
+    setSelected(0)
+    // Synchronous, so iOS still counts it as part of the tap and opens the keyboard.
+    input.current?.focus()
+  })
 
   const terms = useMemo(() => queryTerms(query), [query])
   const results = useMemo(() => search(query), [query])
@@ -91,8 +86,12 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             aria-activedescendant={results[selected] ? `sr-${selected}` : undefined}
             autoComplete="off"
             spellCheck={false}
+            enterKeyHint="search"
           />
           <kbd>Esc</kbd>
+          <button className="icon-btn search-close" onClick={onClose} aria-label={t.search.close}>
+            <X size={20} aria-hidden />
+          </button>
         </div>
         {results.length ? (
           <ul className="search-results" id="search-results" role="listbox" ref={list}>
@@ -110,7 +109,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 {e.heading ? <Hash size={15} aria-hidden /> : <FileText size={15} aria-hidden />}
                 <div className="search-result-body">
                   <div className="search-result-title">
-                    <Highlight text={e.heading || e.pageTitle} terms={terms} />
+                    <span>
+                      <Highlight text={e.heading || e.pageTitle} terms={terms} />
+                    </span>
                     {e.heading && <span className="search-result-page">{e.pageTitle}</span>}
                   </div>
                   {terms.length > 0 && e.text && (

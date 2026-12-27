@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import GithubSlugger from 'github-slugger'
 import type { Plugin } from 'vite'
+import { assetGroups, type AssetGroup } from '../src/asset-list'
 import { glossaryMarkdown, isGlossary } from './glossary'
 
 /**
@@ -54,7 +55,8 @@ function plain(md: string): string {
 }
 
 /**
- * A page can render the glossary by importing GLOSSARY.md. Put its text where
+ * Some components render text that is not in the page file: the glossary (from
+ * GLOSSARY.md) and the asset gallery (from asset-list.ts). Put that text where
  * the component is used, so search sees what the reader sees.
  */
 function expand(file: string): { source: string; files: string[] } {
@@ -67,6 +69,9 @@ function expand(file: string): { source: string; files: string[] } {
     const body = glossaryMarkdown(readFileSync(target, 'utf8'))
     source = source.replace(new RegExp(`<${name}\\s*/>`), () => body)
   }
+  source = source.replace(/<AssetGallery\s+group="(\w+)"\s*\/>/g, (_, group: AssetGroup) =>
+    assetGroups[group].map(({ name, label }) => `${label} ${name}.png`).join('\n'),
+  )
   return { source, files }
 }
 

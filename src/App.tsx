@@ -6,6 +6,7 @@ import { t } from './strings'
 import { findPage, pages } from './content'
 import { TopBar } from './components/TopBar'
 import { Sidebar } from './components/Sidebar'
+import { MobileBar } from './components/MobileBar'
 import { InlineToc, Toc } from './components/Toc'
 import { SearchDialog } from './components/SearchDialog'
 import { PageHeader } from './components/PageHeader'
@@ -76,6 +77,12 @@ export function App() {
           {page && <Toc articleRef={articleRef} pageKey={page.path} />}
         </main>
       </div>
+      <MobileBar
+        articleRef={articleRef}
+        pageKey={page?.path ?? 'missing'}
+        onMenu={() => setNavOpen(true)}
+        onSearch={() => setSearchOpen(true)}
+      />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </MDXProvider>
   )

@@ -1,9 +1,10 @@
-import { isValidElement, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { isValidElement, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { MDXComponents } from 'mdx/types'
 import { Check, CircleDashed, Copy, Info, Lightbulb, Link2, TriangleAlert } from 'lucide-react'
 import { groups, type Status } from '../content'
 import { StatusBadge, StatusDot } from './StatusBadge'
+import { AssetGallery } from './AssetGallery'
 import { t } from '../strings'
 
 /* ---------- Headings with anchor links ---------- */
@@ -86,10 +87,31 @@ function Pre({ children, ...rest }: ComponentProps<'pre'>) {
 
 /* ---------- Tables ---------- */
 
+/** Tables of three or more columns restack into one block per row on phones (see styles.css). */
 function Table(props: ComponentProps<'table'>) {
+  const ref = useRef<HTMLTableElement>(null)
+
+  useEffect(() => {
+    const table = ref.current
+    if (!table) return
+    const heads = Array.from(table.querySelectorAll('thead th'), (th) => th.textContent?.trim() ?? '')
+    if (heads.length < 3) return
+    table.dataset.stack = ''
+    // Explicit roles: browsers drop table semantics once cells are display: block.
+    table.setAttribute('role', 'table')
+    table.querySelectorAll('tr').forEach((tr) => tr.setAttribute('role', 'row'))
+    table.querySelectorAll('th').forEach((th) => th.setAttribute('role', 'columnheader'))
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      Array.from(tr.children).forEach((td, i) => {
+        td.setAttribute('role', 'cell')
+        td.setAttribute('data-label', heads[i] ?? '')
+      })
+    })
+  }, [props.children])
+
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={t.table}>
-      <table {...props} />
+      <table {...props} ref={ref} />
     </div>
   )
 }
@@ -166,4 +188,5 @@ export const mdxComponents: MDXComponents = {
   Todo: (p: { title?: string; children: ReactNode }) => <Callout type="todo" {...p} />,
   Status,
   SectionIndex,
+  AssetGallery,
 }

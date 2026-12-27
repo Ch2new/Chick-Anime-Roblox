@@ -1209,3 +1209,333 @@ dialog::backdrop {
     padding: 8px 10px;
   }
 }
+
+/* ==========================================================================
+   Asset gallery
+   ========================================================================== */
+
+.prose .assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .asset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prose .asset img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0;
+  border: 0;
+  background: var(--bg-subtle);
+}
+.asset-label {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.prose .asset-file {
+  font-size: 11.5px;
+  color: var(--fg-subtle);
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.prose a.asset-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-size: 13px;
+  text-decoration: none;
+}
+.prose a.asset-download:hover {
+  background: var(--bg-muted);
+}
+
+/* ==========================================================================
+   Touch and phones
+   ========================================================================== */
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.mobile-bar,
+.search-close {
+  display: none;
+}
+
+/* Fingers need 44px, whatever the screen width */
+@media (pointer: coarse) {
+  .search-trigger kbd {
+    display: none;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .search-trigger {
+    height: 44px;
+  }
+  .nav-link {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .toc-inline summary {
+    min-height: 44px;
+  }
+  .toc-inline a {
+    padding: 10px 0;
+  }
+  .code-head {
+    height: 46px;
+  }
+  .code-copy {
+    height: 44px;
+  }
+  .edit-link {
+    min-height: 44px;
+  }
+  .prose a.asset-download {
+    min-height: 44px;
+  }
+  button,
+  summary,
+  .nav-link,
+  .pager-link {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-link:active,
+  .pager-link:active,
+  .mobile-bar button:active,
+  .search-result:active,
+  .sheet a:active,
+  .prose .section-index a:active {
+    background: var(--bg-muted);
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --bottombar-h: calc(58px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+  .topbar .menu-btn,
+  .topbar .search-trigger {
+    display: none;
+  }
+  .main {
+    padding-bottom: calc(var(--bottombar-h) + 32px);
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: var(--bottombar-h);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .mobile-bar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .mobile-bar button:disabled {
+    opacity: 0.4;
+  }
+
+  .sheet {
+    width: 100%;
+    margin: auto 0 0;
+  }
+  .sheet[open] {
+    animation: sheet-up 220ms var(--ease-out);
+  }
+  .sheet[open]::backdrop {
+    animation: fade-in 220ms var(--ease-out);
+  }
+  .sheet-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 75dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--bg);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px 6px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sheet-title {
+    font-weight: 600;
+  }
+  .sheet-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 8px;
+  }
+  .sheet ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet a {
+    display: block;
+    padding: 11px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .sheet .toc-sub a {
+    padding-left: 26px;
+    color: var(--fg-muted);
+  }
+  .sheet a[aria-current='location'] {
+    color: var(--accent-strong);
+    background: var(--accent-tint);
+    font-weight: 550;
+  }
+  .sheet-top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: transparent;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* Search takes the whole screen, so results stay above the keyboard */
+  .search {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+  }
+  .search-panel {
+    height: 100%;
+    max-height: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    border-radius: 0;
+  }
+  .search-field {
+    flex: none;
+    height: 58px;
+    padding-right: 6px;
+  }
+  .search-field kbd,
+  .search-result-enter {
+    display: none;
+  }
+  .search-close {
+    display: inline-grid;
+    flex: none;
+  }
+  .search-results {
+    flex: 1;
+    overscroll-behavior: contain;
+  }
+  .search-result {
+    min-height: 48px;
+    align-items: center;
+  }
+}
+
+/* Wide tables become one block per row: first cell titles it, the rest are labelled */
+@media (max-width: 560px) {
+  .prose table[data-stack],
+  .prose table[data-stack] tbody,
+  .prose table[data-stack] tr,
+  .prose table[data-stack] td {
+    display: block;
+  }
+  .prose table[data-stack] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prose table[data-stack] tr {
+    padding: 10px 14px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .prose table[data-stack] tr:last-child {
+    border-bottom: 0;
+  }
+  .prose table[data-stack] td {
+    position: relative;
+    min-height: 1.65em;
+    padding: 3px 0 3px 7em;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .prose table[data-stack] td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 6.5em;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-subtle);
+  }
+  .prose table[data-stack] td:first-child {
+    padding-left: 0;
+    font-weight: 600;
+  }
+  .prose table[data-stack] td:first-child::before {
+    content: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}

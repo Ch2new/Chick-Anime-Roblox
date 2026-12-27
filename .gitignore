@@ -7,3 +7,5 @@ dist
 tsconfig.tsbuildinfo
 *.tsbuildinfo
 .claude/worktrees/
+.firebase/
+firebase-debug.log
